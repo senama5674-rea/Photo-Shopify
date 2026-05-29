@@ -5,10 +5,10 @@
 <section class="collection-hero">
   {%- if hero_image != blank -%}
     <div class="collection-hero__image">
-      {{ hero_image | image_url: width: 2200 | image_tag: loading: 'eager', sizes: '100vw', widths: '900, 1400, 2200', alt: collection.title }}
+      {{ hero_image | image_url: width: 2200 | image_tag: loading: 'eager', sizes: '100vw', widths: '900, 1400, 2200', alt: collection.title | replace: 'Under The Sea', 'Under the Sea' | replace: 'Mt Arenal', 'Mt. Arenal' }}
     </div>
   {%- endif -%}
-  <h1>{{ collection.title }}</h1>
+  <h1>{{ collection.title | replace: 'Under The Sea', 'Under the Sea' | replace: 'Mt Arenal', 'Mt. Arenal' }}</h1>
   {%- if intro != blank -%}<div class="section-sub collection-hero__intro">{{ intro }}</div>{%- endif -%}
 </section>
 

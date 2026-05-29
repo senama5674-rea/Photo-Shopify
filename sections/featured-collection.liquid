@@ -9,10 +9,10 @@
   <div class="products-wrap">
     <div class="products-section-header">
       <div>
-        <h3>{{ section.settings.heading | default: collection.title }}</h3>
+        <h3>{{ section.settings.heading | default: collection.title | replace: 'Under The Sea', 'Under the Sea' | replace: 'Mt Arenal', 'Mt. Arenal' }}</h3>
         <p class="section-sub">{{ section.settings.text }}</p>
       </div>
-      {%- if section.settings.show_view_all and collection != blank -%}<a class="view-all-link" href="{{ collection.url }}">{{ section.settings.view_all_label }} &rarr;</a>{%- endif -%}
+      {%- if section.settings.show_view_all and collection != blank -%}<a class="view-all-link" href="{{ collection.url }}">{{ section.settings.view_all_label | replace: 'Under The Sea', 'Under the Sea' | replace: 'Mt Arenal', 'Mt. Arenal' }} &rarr;</a>{%- endif -%}
     </div>
     <div class="products-grid">
       {%- if collection != blank and collection.products_count > 0 -%}

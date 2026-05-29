@@ -1,8 +1,9 @@
 {%- liquid
   assign current_variant = product.selected_or_first_available_variant
-  assign collection_label = product.metafields.custom.collection_label | default: collection.title | default: section.settings.default_collection_label
-  assign subtitle = product.metafields.custom.subtitle | default: product.metafields.custom.location
-  assign summary = product.metafields.custom.short_summary | default: product.description | strip_html | truncate: 220
+  assign display_title = product.title | replace: 'Mt Arenal', 'Mt. Arenal'
+  assign collection_label = product.metafields.custom.collection_label | default: collection.title | default: section.settings.default_collection_label | replace: 'Mt Arenal', 'Mt. Arenal'
+  assign subtitle = product.metafields.custom.subtitle | default: product.metafields.custom.location | replace: 'Mt Arenal', 'Mt. Arenal'
+  assign summary = product.metafields.custom.short_summary | default: product.description | strip_html | replace: 'Mt Arenal', 'Mt. Arenal'
   assign room_image = product.metafields.custom.room_preview_image | default: section.settings.room_preview_image | default: product.featured_media
   assign production_time = product.metafields.custom.production_time | default: section.settings.production_time
   assign shipping_region = product.metafields.custom.shipping_region | default: section.settings.shipping_region
@@ -34,7 +35,7 @@
     <div class="product-media__main">
       {%- if product.featured_media -%}
         {%- capture main_image -%}
-          {{ product.featured_media | image_url: width: 1400 | image_tag: id: 'ProductMainImage', loading: 'eager', sizes: '(min-width: 990px) 50vw, 100vw', widths: '600, 900, 1200, 1400', alt: product.featured_media.alt | default: product.title }}
+          {{ product.featured_media | image_url: width: 1400 | image_tag: id: 'ProductMainImage', loading: 'eager', sizes: '(min-width: 990px) 50vw, 100vw', widths: '600, 900, 1200, 1400', alt: product.featured_media.alt | default: display_title }}
         {%- endcapture -%}
         {{ main_image | replace: '<img ', '<img data-product-main-image ' }}
       {%- endif -%}
@@ -52,7 +53,7 @@
       <div class="product-thumbs" style="--thumb-count: {{ media_limit }};">
       {%- for media in product.media limit: media_limit -%}
         <button class="product-thumb{% if forloop.first %} is-active{% endif %}" type="button" data-product-thumb data-src="{{ media | image_url: width: 1400 }}" data-srcset="{{ media | image_url: width: 600 }} 600w, {{ media | image_url: width: 900 }} 900w, {{ media | image_url: width: 1400 }} 1400w" data-alt="{{ media.alt | escape }}">
-          {{ media | image_url: width: 220 | image_tag: loading: 'lazy', alt: media.alt | default: product.title }}
+          {{ media | image_url: width: 220 | image_tag: loading: 'lazy', alt: media.alt | default: display_title }}
         </button>
       {%- endfor -%}
       </div>
@@ -61,7 +62,7 @@
 
   <div class="product-details">
     {%- if collection_label != blank -%}<div class="product-collection-tag">{{ collection_label }}</div>{%- endif -%}
-    <h1 class="product-title">{{ product.title }}</h1>
+    <h1 class="product-title">{{ display_title }}</h1>
     {%- if subtitle != blank or section.settings.product_type_label != blank -%}
       <div class="product-subtitle">
         {%- if section.settings.product_type_label != blank -%}<span>{{ section.settings.product_type_label }}</span>{%- endif -%}
@@ -134,7 +135,16 @@
           -%}
           <fieldset class="variant-fieldset variant-fieldset--{{ option_handle }}" data-option-position="{{ option.position }}" data-option-name="{{ option.name | escape }}">
             <legend>
-              {{ section.settings.option_label_prefix }} {{ option.name }}
+              {%- liquid
+                assign option_label_prefix = section.settings.option_label_prefix
+                assign option_name_downcase = option.name | downcase
+                if option_name_downcase contains 'select '
+                  assign option_label_prefix = ''
+                elsif option_name_downcase contains 'choose '
+                  assign option_label_prefix = ''
+                endif
+              -%}
+              {%- if option_label_prefix != blank -%}{{ option_label_prefix }} {% endif -%}{{ option.name }}
               {%- if show_option_guide -%}
                 <button class="guide-link" type="button" data-size-guide-open>{{ section.settings.guide_button_label }}</button>
               {%- endif -%}
@@ -212,7 +222,7 @@
 {%- if section.settings.show_sticky_add_to_cart -%}
 <div class="sticky-atc" data-sticky-atc>
   <div class="sticky-atc__copy">
-    <strong>{{ product.title }}</strong>
+    <strong>{{ display_title }}</strong>
     <span data-sticky-price>{{ section.settings.price_prefix }}{{ initial_price | money }}{{ section.settings.price_suffix }}</span>
   </div>
   <button class="button" type="button" data-sticky-submit>{{ 'products.product.add_to_cart' | t }}</button>
@@ -223,7 +233,7 @@
   <div class="popup__dialog room-preview-dialog" role="dialog" aria-modal="true" aria-label="{{ section.settings.room_button_label }}">
     <button class="popup__close" type="button" data-room-close aria-label="Close">&times;</button>
     {%- if room_image != blank -%}
-      {{ room_image | image_url: width: 1600 | image_tag: loading: 'lazy', sizes: '90vw', widths: '700, 1100, 1600', alt: product.title }}
+      {{ room_image | image_url: width: 1600 | image_tag: loading: 'lazy', sizes: '90vw', widths: '700, 1100, 1600', alt: display_title }}
     {%- endif -%}
     {%- if section.settings.room_caption != blank -%}<p class="room-caption">{{ section.settings.room_caption }}</p>{%- endif -%}
   </div>

@@ -5,8 +5,8 @@
   <div class="page-width category-grid">
     {%- for collection in collections -%}
       <a class="category-card" href="{{ collection.url }}">
-        {%- if collection.image -%}{{ collection.image | image_url: width: 700 | image_tag: loading: 'lazy', alt: collection.title }}{%- endif -%}
-        <div class="category-card__label"><h3>{{ collection.title }}</h3><span class="cat-btn">Explore</span></div>
+        {%- if collection.image -%}{{ collection.image | image_url: width: 700 | image_tag: loading: 'lazy', alt: collection.title | replace: 'Under The Sea', 'Under the Sea' | replace: 'Mt Arenal', 'Mt. Arenal' }}{%- endif -%}
+        <div class="category-card__label"><h3>{{ collection.title | replace: 'Under The Sea', 'Under the Sea' | replace: 'Mt Arenal', 'Mt. Arenal' }}</h3><span class="cat-btn">Explore</span></div>
       </a>
     {%- endfor -%}
   </div>

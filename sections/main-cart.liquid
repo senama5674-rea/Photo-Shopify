@@ -6,10 +6,11 @@
   {%- else -%}
     <form action="{{ routes.cart_url }}" method="post">
       {%- for item in cart.items -%}
+        {%- assign item_title = item.product.title | replace: 'Mt Arenal', 'Mt. Arenal' -%}
         <div class="cart-item">
-          {%- if item.image -%}{{ item.image | image_url: width: 240 | image_tag: loading: 'lazy', alt: item.product.title }}{%- endif -%}
+          {%- if item.image -%}{{ item.image | image_url: width: 240 | image_tag: loading: 'lazy', alt: item_title }}{%- endif -%}
           <div>
-            <a href="{{ item.url }}"><strong>{{ item.product.title }}</strong></a>
+            <a href="{{ item.url }}"><strong>{{ item_title }}</strong></a>
             <div class="cart-item__variant">{{ item.variant.title }}</div>
             <label class="quantity">
               <span>{{ 'products.product.quantity' | t }}</span>
@@ -22,7 +23,7 @@
       {%- endfor -%}
 
       <div class="cart-summary">
-        <div class="cart-trust">{{ settings.cart_trust_copy }}</div>
+        <div class="cart-trust">{{ settings.cart_trust_copy | replace: 'secure checkout', 'insured shipping' | replace: 'Secure checkout', 'Insured shipping' }}</div>
         <label class="cart-note">
           <span>{{ 'cart.general.note' | t }}</span>
           <textarea name="note">{{ cart.note }}</textarea>

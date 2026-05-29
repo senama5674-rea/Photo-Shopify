@@ -23,10 +23,10 @@
         </button>
         <div class="nav-dropdown">
           {%- if shop_menu != blank -%}
-            {%- for link in shop_menu.links -%}<a href="{{ link.url }}">{{ link.title }}</a>{%- endfor -%}
+            {%- for link in shop_menu.links -%}<a href="{{ link.url }}">{{ link.title | replace: 'Under The Sea', 'Under the Sea' | replace: 'Mt Arenal', 'Mt. Arenal' }}</a>{%- endfor -%}
           {%- else -%}
             <a href="{{ routes.all_products_collection_url }}">All Prints</a>
-            <a href="{{ routes.collections_url }}/under-the-sea-all">Under The Sea</a>
+            <a href="{{ routes.collections_url }}/under-the-sea-all">Under the Sea</a>
             <a href="{{ routes.collections_url }}/natural-abstracts">Natural Abstracts</a>
             <a href="{{ routes.collections_url }}/landscapes">Sun and Landscapes</a>
             <a href="{{ routes.collections_url }}/celebrity">Celebrity</a>
@@ -35,7 +35,7 @@
         </div>
       </div>
       {%- if main_menu != blank -%}
-        {%- for link in main_menu.links -%}<a class="nav-link" href="{{ link.url }}">{{ link.title }}</a>{%- endfor -%}
+        {%- for link in main_menu.links -%}<a class="nav-link" href="{{ link.url }}">{{ link.title | replace: 'Under The Sea', 'Under the Sea' | replace: 'Mt Arenal', 'Mt. Arenal' }}</a>{%- endfor -%}
       {%- else -%}
         <a class="nav-link" href="{{ section.settings.about_link | default: '/pages/about' }}">About the Artist</a>
         <a class="nav-link" href="{{ section.settings.reviews_link | default: '/pages/reviews' }}">Reviews</a>
@@ -58,8 +58,8 @@
 
 <div id="MobileDrawer" class="mobile-drawer" data-mobile-drawer>
   <a class="mobile-drawer__cta" href="{{ cta_url }}">{{ section.settings.cta_label | default: 'Shop Prints' }}</a>
-  {%- if shop_menu != blank -%}{%- for link in shop_menu.links -%}<a href="{{ link.url }}">{{ link.title }}</a>{%- endfor -%}{%- endif -%}
-  {%- if main_menu != blank -%}{%- for link in main_menu.links -%}<a href="{{ link.url }}">{{ link.title }}</a>{%- endfor -%}{%- else -%}
+  {%- if shop_menu != blank -%}{%- for link in shop_menu.links -%}<a href="{{ link.url }}">{{ link.title | replace: 'Under The Sea', 'Under the Sea' | replace: 'Mt Arenal', 'Mt. Arenal' }}</a>{%- endfor -%}{%- endif -%}
+  {%- if main_menu != blank -%}{%- for link in main_menu.links -%}<a href="{{ link.url }}">{{ link.title | replace: 'Under The Sea', 'Under the Sea' | replace: 'Mt Arenal', 'Mt. Arenal' }}</a>{%- endfor -%}{%- else -%}
     <a href="{{ section.settings.about_link | default: '/pages/about' }}">About the Artist</a><a href="{{ section.settings.reviews_link | default: '/pages/reviews' }}">Reviews</a><a href="{{ section.settings.contact_link | default: '/pages/contact' }}">Contact</a>
   {%- endif -%}
 </div>

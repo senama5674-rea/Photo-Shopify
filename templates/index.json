@@ -37,7 +37,7 @@
       "block_order": ["cat_1", "cat_2", "cat_3", "cat_4", "cat_5"]
     },
     "featured": { "type": "featured-collection", "settings": { "heading": "Featured Fine Art Prints", "view_all_label": "View All Prints" } },
-    "undersea": { "type": "featured-collection", "settings": { "heading": "Under The Sea Prints", "eyebrow": "Under The Sea", "text": "Bring the beauty of the ocean into your home with signed underwater photography prints.", "view_all_label": "View Under The Sea Prints" } },
+    "undersea": { "type": "featured-collection", "settings": { "heading": "Under the Sea Prints", "eyebrow": "Under the Sea", "text": "Bring the beauty of the ocean into your home with signed underwater photography prints.", "view_all_label": "View Under the Sea Prints" } },
     "testimonials": {
       "type": "testimonials",
       "blocks": {

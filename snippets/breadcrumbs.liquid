@@ -2,8 +2,8 @@
   <a href="{{ routes.root_url }}">Home</a>
   <span aria-hidden="true">/</span>
   {%- if collection -%}
-    <a href="{{ collection.url }}">{{ collection.title }}</a>
+    <a href="{{ collection.url }}">{{ collection.title | replace: 'Mt Arenal', 'Mt. Arenal' }}</a>
     <span aria-hidden="true">/</span>
   {%- endif -%}
-  <span>{{ page_title }}</span>
+  <span>{{ page_title | replace: 'Mt Arenal', 'Mt. Arenal' }}</span>
 </nav>

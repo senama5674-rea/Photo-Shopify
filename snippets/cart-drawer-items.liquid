@@ -7,14 +7,15 @@
   <form action="{{ routes.cart_url }}" method="post" data-cart-drawer-form>
     <div class="cart-drawer__items">
       {%- for item in cart.items -%}
+        {%- assign item_title = item.product.title | replace: 'Mt Arenal', 'Mt. Arenal' -%}
         <div class="cart-drawer__item" data-line="{{ forloop.index }}">
           <a class="cart-drawer__image" href="{{ item.url }}">
             {%- if item.image -%}
-              {{ item.image | image_url: width: 220 | image_tag: loading: 'lazy', widths: '120, 180, 220', alt: item.product.title }}
+              {{ item.image | image_url: width: 220 | image_tag: loading: 'lazy', widths: '120, 180, 220', alt: item_title }}
             {%- endif -%}
           </a>
           <div class="cart-drawer__details">
-            <a class="cart-drawer__title" href="{{ item.url }}">{{ item.product.title }}</a>
+            <a class="cart-drawer__title" href="{{ item.url }}">{{ item_title }}</a>
             {%- unless item.product.has_only_default_variant -%}
               <div class="cart-drawer__variant">{{ item.variant.title }}</div>
             {%- endunless -%}
@@ -37,7 +38,7 @@
           <p>{{ settings.cart_progress_text }}</p>
         </div>
       {%- endif -%}
-      <div class="cart-trust">{{ settings.cart_trust_copy }}</div>
+      <div class="cart-trust">{{ settings.cart_trust_copy | replace: 'secure checkout', 'insured shipping' | replace: 'Secure checkout', 'Insured shipping' }}</div>
       <label class="cart-note">
         <span>{{ 'cart.general.note' | t }}</span>
         <textarea name="note" data-cart-note>{{ cart.note }}</textarea>

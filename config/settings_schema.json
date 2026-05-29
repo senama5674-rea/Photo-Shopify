@@ -103,7 +103,7 @@
       { "type": "text", "id": "default_product_badge", "label": "Default product badge", "default": "Limited Edition" },
       { "type": "text", "id": "default_product_trust_label", "label": "Default product trust label", "default": "Signed Limited Edition" },
       { "type": "checkbox", "id": "ajax_cart", "label": "Use AJAX cart add", "default": true },
-      { "type": "textarea", "id": "cart_trust_copy", "label": "Cart trust copy", "default": "Your print includes signed limited-edition artwork, certificate of authenticity, made-to-order production, and secure checkout." },
+      { "type": "textarea", "id": "cart_trust_copy", "label": "Cart trust copy", "default": "Your print includes signed limited-edition artwork, certificate of authenticity, made-to-order production, and insured shipping." },
       { "type": "text", "id": "cart_progress_text", "label": "Cart progress text", "default": "Made to order. Please allow about 4 to 6 weeks for production and delivery." },
       { "type": "range", "id": "cart_progress_goal", "label": "Progress goal", "min": 0, "max": 50, "step": 5, "unit": "$", "default": 0 },
       { "type": "checkbox", "id": "show_payment_icons", "label": "Show payment icons", "default": true },

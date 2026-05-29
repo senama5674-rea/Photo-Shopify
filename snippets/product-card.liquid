@@ -1,14 +1,15 @@
 {%- liquid
   assign card_product = product_card | default: product
   assign badge = card_product.metafields.custom.trust_label | default: settings.default_product_badge
-  assign short_title = card_product.title | split: ' Wall Art' | first | split: ' Fine Art' | first
+  assign display_title = card_product.title | replace: 'Mt Arenal', 'Mt. Arenal'
+  assign short_title = display_title | split: ' Wall Art' | first | split: ' Fine Art' | first
 -%}
-<a class="product-card" href="{{ card_product.url }}" aria-label="{{ card_product.title | escape }}">
+<a class="product-card" href="{{ card_product.url }}" aria-label="{{ display_title | escape }}">
   <div class="product-img-wrap">
     {%- if card_product.featured_media -%}
-      {{ card_product.featured_media | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 25vw, 50vw', widths: '320, 480, 640, 900', alt: card_product.featured_media.alt | default: card_product.title }}
+      {{ card_product.featured_media | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 25vw, 50vw', widths: '320, 480, 640, 900', alt: card_product.featured_media.alt | default: display_title }}
     {%- else -%}
-      <img src="https://images.unsplash.com/photo-1518020382113-a7e8fc38eac9?w=600&q=80&fit=crop" width="600" height="450" loading="lazy" alt="{{ card_product.title | escape }}">
+      <img src="https://images.unsplash.com/photo-1518020382113-a7e8fc38eac9?w=600&q=80&fit=crop" width="600" height="450" loading="lazy" alt="{{ display_title | escape }}">
     {%- endif -%}
     {%- if badge != blank -%}<span class="product-badge">{{ badge }}</span>{%- endif -%}
   </div>
