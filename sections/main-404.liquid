@@ -1,0 +1,16 @@
+<section class="simple-page">
+  <h1>{{ section.settings.heading }}</h1>
+  <p class="section-sub">{{ section.settings.text }}</p>
+  <p><a class="button" href="{{ routes.all_products_collection_url }}">{{ section.settings.button_label }}</a></p>
+</section>
+
+{% schema %}
+{
+  "name": "404",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Page Not Found" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "The page you are looking for is not available." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop Prints" }
+  ]
+}
+{% endschema %}

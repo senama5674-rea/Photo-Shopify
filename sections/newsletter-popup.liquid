@@ -1,0 +1,30 @@
+{%- if settings.enable_exit_popup -%}
+  <div class="popup" data-newsletter-popup data-mobile-delay="{{ settings.popup_mobile_delay | times: 1000 }}">
+    <div class="popup__dialog" role="dialog" aria-modal="true" aria-labelledby="PopupHeading">
+      <button class="popup__close" type="button" data-popup-close aria-label="Close">&times;</button>
+      <div class="popup__image">
+        {%- if settings.popup_image != blank -%}
+          {{ settings.popup_image | image_url: width: 700 | image_tag: loading: 'lazy', sizes: '(min-width: 768px) 380px, 100vw', widths: '320, 480, 700' }}
+        {%- endif -%}
+      </div>
+      <div class="popup__content">
+        <h2 id="PopupHeading">{{ settings.popup_heading }}</h2>
+        <p>{{ settings.popup_text }}</p>
+        <p class="popup__small">You will also get updates on new releases, limited edition pieces, and special offers.</p>
+        {% render 'newsletter-form', id: 'PopupNewsletter', button_label: settings.popup_button %}
+        <button type="button" class="link-underline popup__decline" data-popup-close>No thanks, I will keep looking</button>
+        <p class="popup__fineprint">No spam. Just new print releases, special offers, and updates from Will Blochinger Photography.</p>
+      </div>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Newsletter popup",
+  "settings": [],
+  "enabled_on": {
+    "groups": ["footer"]
+  }
+}
+{% endschema %}

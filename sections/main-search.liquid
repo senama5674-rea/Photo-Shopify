@@ -1,0 +1,31 @@
+<section class="simple-page">
+  <h1>Search</h1>
+  <form class="search-form" action="{{ routes.search_url }}" method="get" role="search">
+    <input type="search" name="q" value="{{ search.terms | escape }}" placeholder="Search prints">
+    <button class="button" type="submit">Search</button>
+  </form>
+</section>
+{%- if search.performed -%}
+  <section class="section">
+    <div class="page-width">
+      <div class="products-grid">
+        {%- for item in search.results -%}
+          {%- if item.object_type == 'product' -%}
+            {% render 'product-card', product_card: item %}
+          {%- else -%}
+            <a class="product-card" href="{{ item.url }}"><div class="product-card__info"><div class="product-card__title">{{ item.title }}</div><div class="product-card__trust">{{ item.object_type }}</div></div></a>
+          {%- endif -%}
+        {%- else -%}
+          <p>No results found.</p>
+        {%- endfor -%}
+      </div>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Main search",
+  "settings": []
+}
+{% endschema %}

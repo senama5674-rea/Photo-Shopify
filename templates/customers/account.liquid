@@ -1,0 +1,23 @@
+<section class="simple-page">
+  <h1>My Account</h1>
+  <p><a class="link-underline" href="{{ routes.account_logout_url }}">Log out</a></p>
+</section>
+<section class="section">
+  <div class="page-width">
+    <h2>Orders</h2>
+    {%- if customer.orders.size > 0 -%}
+      {%- for order in customer.orders -%}
+        <div class="cart-item">
+          <div><a href="{{ order.customer_url }}">{{ order.name }}</a><div>{{ order.created_at | date: '%B %d, %Y' }}</div></div>
+          <div>{{ order.financial_status_label }}</div>
+          <div>{{ order.total_price | money }}</div>
+        </div>
+      {%- endfor -%}
+    {%- else -%}
+      <p>You have not placed any orders yet.</p>
+    {%- endif -%}
+    <h2>Account Details</h2>
+    {{ customer.default_address | format_address }}
+    <p><a class="button secondary" href="{{ routes.account_addresses_url }}">View Addresses</a></p>
+  </div>
+</section>

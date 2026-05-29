@@ -1,0 +1,178 @@
+{% render 'breadcrumbs' %}
+
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign collection_label = product.metafields.custom.collection_label | default: collection.title | default: section.settings.default_collection_label
+  assign subtitle = product.metafields.custom.subtitle | default: product.metafields.custom.location
+  assign summary = product.metafields.custom.short_summary | default: product.description | strip_html | truncate: 220
+  assign room_image = product.metafields.custom.room_preview_image | default: section.settings.room_preview_image | default: product.featured_media
+  assign edition_size = product.metafields.custom.edition_size
+  assign production_time = product.metafields.custom.production_time | default: section.settings.production_time
+  assign shipping_region = product.metafields.custom.shipping_region | default: section.settings.shipping_region
+-%}
+
+<section class="main-product" data-product-section>
+  <div class="product-media">
+    <div class="product-media__main">
+      {%- if product.featured_media -%}
+        {%- capture main_image -%}
+          {{ product.featured_media | image_url: width: 1400 | image_tag: id: 'ProductMainImage', loading: 'eager', sizes: '(min-width: 990px) 50vw, 100vw', widths: '600, 900, 1200, 1400', alt: product.featured_media.alt | default: product.title }}
+        {%- endcapture -%}
+        {{ main_image | replace: '<img ', '<img data-product-main-image ' }}
+      {%- endif -%}
+      <span class="img-badge">{{ product.metafields.custom.trust_label | default: settings.default_product_badge }}</span>
+    </div>
+    <button class="button secondary room-preview-button" type="button" data-room-open>{{ section.settings.room_button_label }}</button>
+    <div class="product-thumbs">
+      {%- for media in product.media limit: 6 -%}
+        <button class="product-thumb{% if forloop.first %} is-active{% endif %}" type="button" data-product-thumb data-src="{{ media | image_url: width: 1400 }}" data-srcset="{{ media | image_url: width: 600 }} 600w, {{ media | image_url: width: 900 }} 900w, {{ media | image_url: width: 1400 }} 1400w" data-alt="{{ media.alt | escape }}">
+          {{ media | image_url: width: 220 | image_tag: loading: 'lazy', alt: media.alt | default: product.title }}
+        </button>
+      {%- endfor -%}
+    </div>
+  </div>
+
+  <div class="product-details">
+    {%- if collection_label != blank -%}<div class="product-collection-tag">{{ collection_label }}</div>{%- endif -%}
+    <h1 class="product-title">{{ product.title }}</h1>
+    {%- if subtitle != blank -%}<div class="product-subtitle">{{ subtitle }}</div>{%- endif -%}
+    <div class="product-price" data-product-price>{{ current_variant.price | money }}</div>
+    <div class="price-note">{{ section.settings.price_note }}</div>
+    <div class="product-badge-grid">
+      {%- if edition_size != blank -%}<div><strong>{{ edition_size }}</strong><span>Edition size</span></div>{%- endif -%}
+      <div><strong>{{ section.settings.certificate_label }}</strong><span>Certificate</span></div>
+      <div><strong>{{ production_time }}</strong><span>Production</span></div>
+      <div><strong>{{ shipping_region }}</strong><span>Shipping</span></div>
+    </div>
+    <div class="pd"></div>
+    <p class="product-summary">{{ summary }}</p>
+    <div class="trust-bullets">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'trust' -%}
+          <div class="trust-bullet" {{ block.shopify_attributes }}>{% render 'icon', icon: 'check' %}<span>{{ block.settings.text }}</span></div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+    <div class="pd"></div>
+
+    {% form 'product', product %}
+      <div data-product-form>
+      <input type="hidden" name="id" value="{{ current_variant.id }}">
+      <script type="application/json" data-variants-json>{{ product.variants | json }}</script>
+
+      {%- unless product.has_only_default_variant -%}
+        {%- for option in product.options_with_values -%}
+          <fieldset class="variant-fieldset" data-option-position="{{ option.position }}">
+            <legend>
+              Choose Your {{ option.name }}
+              {%- if option.name == 'Finish' or option.name == 'Size' -%}
+                <button class="guide-link" type="button" data-size-guide-open>{{ section.settings.guide_button_label }}</button>
+              {%- endif -%}
+            </legend>
+            {%- if option.name == 'Finish' -%}<p class="selector-helper">{{ section.settings.finish_helper }}</p>{%- endif -%}
+            {%- if option.name == 'Size' -%}<p class="selector-helper">{{ section.settings.size_helper }}</p>{%- endif -%}
+            <div class="option-values">
+              {%- for value in option.values -%}
+                {%- liquid
+                  assign input_id = section.id | append: '-' | append: option.position | append: '-' | append: forloop.index
+                  assign checked = false
+                  if option.selected_value == value
+                    assign checked = true
+                  endif
+                -%}
+                <input class="option-input" id="{{ input_id }}" type="radio" name="options[{{ option.name | escape }}]" value="{{ value | escape }}" data-option-input{% if checked %} checked{% endif %}>
+                <label class="option-label" for="{{ input_id }}">{{ value }}</label>
+              {%- endfor -%}
+            </div>
+          </fieldset>
+        {%- endfor -%}
+      {%- endunless -%}
+
+      <label class="quantity">
+        <span>{{ 'products.product.quantity' | t }}</span>
+        <input type="number" name="quantity" min="1" value="1">
+      </label>
+
+      <button class="button add-to-cart" type="submit" data-add-to-cart data-add-text="{{ 'products.product.add_to_cart' | t }}" data-sold-out-text="{{ 'products.product.sold_out' | t }}" data-unavailable-text="{{ 'products.product.unavailable' | t }}">
+        {{ 'products.product.add_to_cart' | t }}
+      </button>
+      <div class="checkout-note">{% render 'icon', icon: 'check' %} {{ section.settings.checkout_note }}</div>
+      {{ form | payment_terms }}
+      {{ form | payment_button }}
+      <div class="payment-icons" aria-label="Accepted payment methods">
+        <span>Visa</span><span>Mastercard</span><span>Amex</span><span>PayPal</span><span>G Pay</span><span>Venmo</span>
+      </div>
+      </div>
+    {% endform %}
+  </div>
+</section>
+
+<div class="sticky-atc" data-sticky-atc>
+  <div>
+    <strong>{{ product.title }}</strong>
+    <span data-sticky-variant>{{ current_variant.title }}</span>
+  </div>
+  <button class="button" type="button" data-sticky-submit>{{ 'products.product.add_to_cart' | t }}</button>
+</div>
+
+<div class="popup" data-room-modal aria-hidden="true">
+  <div class="popup__dialog room-preview-dialog" role="dialog" aria-modal="true" aria-label="{{ section.settings.room_button_label }}">
+    <button class="popup__close" type="button" data-room-close aria-label="Close">&times;</button>
+    {%- if room_image != blank -%}
+      {{ room_image | image_url: width: 1600 | image_tag: loading: 'lazy', sizes: '90vw', widths: '700, 1100, 1600', alt: product.title }}
+    {%- endif -%}
+    <p class="room-caption">{{ section.settings.room_caption }}</p>
+  </div>
+</div>
+
+<div class="popup" data-size-guide-modal aria-hidden="true">
+  <div class="popup__dialog popup__dialog--guide" role="dialog" aria-modal="true" aria-label="{{ section.settings.guide_heading }}">
+    <button class="popup__close" type="button" data-size-guide-close aria-label="Close">&times;</button>
+    <div class="popup__content">
+      <h2>{{ section.settings.guide_heading }}</h2>
+      <div class="guide-grid">
+        <div><h3>Metal</h3><p>{{ section.settings.guide_metal }}</p></div>
+        <div><h3>Acrylic</h3><p>{{ section.settings.guide_acrylic }}</p></div>
+        <div><h3>Gallery Wrap</h3><p>{{ section.settings.guide_gallery_wrap }}</p></div>
+        <div><h3>Luster Paper</h3><p>{{ section.settings.guide_luster }}</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Main product",
+  "settings": [
+    { "type": "text", "id": "default_collection_label", "label": "Default collection label", "default": "Fine Art Print" },
+    { "type": "text", "id": "price_note", "label": "Price note", "default": "Price varies by size and finish selection" },
+    { "type": "textarea", "id": "finish_helper", "label": "Finish helper", "default": "Choose the finish that best fits your space. Acrylic and metal give a bold, modern look. Luster paper gives a softer, classic print feel." },
+    { "type": "textarea", "id": "size_helper", "label": "Size helper", "default": "Choose the size that fits your wall. Larger sizes work best as statement pieces." },
+    { "type": "text", "id": "room_button_label", "label": "Room preview button", "default": "Preview This Print in a Room" },
+    { "type": "image_picker", "id": "room_preview_image", "label": "Fallback room preview image" },
+    { "type": "text", "id": "checkout_note", "label": "Checkout note", "default": "Secure checkout - Multiple payment options available" },
+    { "type": "text", "id": "certificate_label", "label": "Certificate label", "default": "Included" },
+    { "type": "text", "id": "production_time", "label": "Production time", "default": "4 to 6 weeks" },
+    { "type": "text", "id": "shipping_region", "label": "Shipping region", "default": "U.S. & Canada" },
+    { "type": "text", "id": "room_caption", "label": "Room preview caption", "default": "Preview scale and presentation before choosing your finish." },
+    { "type": "text", "id": "guide_button_label", "label": "Guide button label", "default": "Size & finish guide" },
+    { "type": "text", "id": "guide_heading", "label": "Guide heading", "default": "Size & Finish Guide" },
+    { "type": "textarea", "id": "guide_metal", "label": "Metal guide", "default": "Bold, modern, rich color, and strong detail." },
+    { "type": "textarea", "id": "guide_acrylic", "label": "Acrylic guide", "default": "Polished depth and shine for a gallery-style statement." },
+    { "type": "textarea", "id": "guide_gallery_wrap", "label": "Gallery wrap guide", "default": "Ready-to-hang canvas-style presentation." },
+    { "type": "textarea", "id": "guide_luster", "label": "Luster paper guide", "default": "Classic fine art print feel with a softer finish." }
+  ],
+  "blocks": [
+    { "type": "trust", "name": "Trust bullet", "settings": [{ "type": "text", "id": "text", "label": "Text", "default": "Signed limited-edition print" }] },
+    { "type": "@app" }
+  ],
+  "default": {
+    "blocks": [
+      { "type": "trust", "settings": { "text": "Signed limited-edition print" } },
+      { "type": "trust", "settings": { "text": "Certificate of authenticity included" } },
+      { "type": "trust", "settings": { "text": "Made to order" } },
+      { "type": "trust", "settings": { "text": "Ships to U.S. & Canada" } }
+    ]
+  }
+}
+{% endschema %}

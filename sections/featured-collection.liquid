@@ -1,0 +1,105 @@
+{%- liquid
+  assign collection = section.settings.collection
+  if collection == blank
+    assign collection = collections.all
+  endif
+  assign products_limit = section.settings.products_to_show
+-%}
+<section class="section{% if section.settings.alt_background %} section-alt{% endif %}" style="--product-grid-columns: {{ section.settings.columns }}; --product-grid-gap: {{ section.settings.gap }}px;">
+  <div class="products-wrap">
+    <div class="products-section-header">
+      <div>
+        <h3>{{ section.settings.heading | default: collection.title }}</h3>
+        <p class="section-sub">{{ section.settings.text }}</p>
+      </div>
+      {%- if section.settings.show_view_all and collection != blank -%}<a class="view-all-link" href="{{ collection.url }}">{{ section.settings.view_all_label }} &rarr;</a>{%- endif -%}
+    </div>
+    <div class="products-grid">
+      {%- if collection != blank and collection.products_count > 0 -%}
+        {%- for product in collection.products limit: products_limit -%}
+          {% render 'product-card', product_card: product %}
+        {%- endfor -%}
+      {%- else -%}
+        {%- for i in (1..4) -%}
+          {%- liquid
+            assign fallback_title = 'Dolphin Family Over Reef'
+            assign fallback_price = 'From $1,100.00'
+            assign fallback_badge = 'Limited Edition'
+            assign fallback_trust = 'Signed Limited Edition'
+            assign fallback_image = 'https://images.unsplash.com/photo-1518020382113-a7e8fc38eac9?w=600&q=80&fit=crop'
+            if section.settings.heading contains 'Under'
+              if i == 2
+                assign fallback_title = 'Turtle Among Coral'
+                assign fallback_price = 'From $750.00'
+                assign fallback_badge = 'Signed Print'
+                assign fallback_trust = 'Certificate Included'
+                assign fallback_image = 'https://images.unsplash.com/photo-1550358864-518f202c02ba?w=600&q=80&fit=crop'
+              elsif i == 3
+                assign fallback_title = 'Reef Wall Descent'
+                assign fallback_price = 'From $880.00'
+                assign fallback_image = 'https://images.unsplash.com/photo-1519092437014-1a6d7a26c7a7?w=600&q=80&fit=crop'
+              elsif i == 4
+                assign fallback_title = 'Blue Horizon'
+                assign fallback_price = 'From $620.00'
+                assign fallback_badge = 'Signed Print'
+                assign fallback_trust = 'Certificate Included'
+                assign fallback_image = 'https://images.unsplash.com/photo-1518020382113-a7e8fc38eac9?w=600&q=80&fit=crop&crop=bottom'
+              else
+                assign fallback_title = 'Dolphins Cruising the Reef'
+                assign fallback_image = 'https://images.unsplash.com/photo-1564751827892-e3b1c3b3d2b9?w=600&q=80&fit=crop'
+              endif
+            else
+              if i == 2
+                assign fallback_title = 'Golden Hour Coast'
+                assign fallback_price = 'From $850.00'
+                assign fallback_badge = 'Signed Print'
+                assign fallback_trust = 'Certificate Included'
+                assign fallback_image = 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=600&q=80&fit=crop'
+              elsif i == 3
+                assign fallback_title = 'Ocean Abstraction'
+                assign fallback_price = 'From $650.00'
+                assign fallback_image = 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=600&q=80&fit=crop'
+              elsif i == 4
+                assign fallback_title = 'Lone Dolphin'
+                assign fallback_price = 'From $950.00'
+                assign fallback_badge = 'Signed Print'
+                assign fallback_trust = 'Certificate Included'
+                assign fallback_image = 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80&fit=crop'
+              endif
+            endif
+          -%}
+          <a class="product-card" href="{{ routes.all_products_collection_url }}">
+            <div class="product-img-wrap">
+              <img src="{{ fallback_image }}" loading="lazy" alt="{{ fallback_title | escape }}">
+              <span class="product-badge">{{ fallback_badge }}</span>
+            </div>
+            <div class="product-info">
+              <div class="product-name">{{ fallback_title }}</div>
+              <div class="product-price">{{ fallback_price }}</div>
+              <div class="product-trust">{{ fallback_trust }}</div>
+            </div>
+          </a>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured collection",
+  "settings": [
+    { "type": "checkbox", "id": "alt_background", "label": "Use alternate background", "default": true },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Featured Prints" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Featured Fine Art Prints" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Explore a few of the most striking limited-edition prints available in the store." },
+    { "type": "range", "id": "products_to_show", "label": "Products to show", "min": 2, "max": 8, "step": 1, "default": 4 },
+    { "type": "range", "id": "columns", "label": "Desktop columns", "min": 2, "max": 5, "step": 1, "default": 4 },
+    { "type": "range", "id": "gap", "label": "Product gap", "min": 8, "max": 36, "step": 2, "unit": "px", "default": 20 },
+    { "type": "checkbox", "id": "show_view_all", "label": "Show view all link", "default": true },
+    { "type": "text", "id": "view_all_label", "label": "View all label", "default": "View All Prints" }
+  ],
+  "presets": [{ "name": "Featured collection" }]
+}
+{% endschema %}

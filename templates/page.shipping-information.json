@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page"
+    },
+    "shipping_content": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<div class=\"rte\"><h2>Shipping Information</h2><p>Each fine art print is made to order and carefully prepared before shipping.</p><h3>Production Time</h3><p>Please allow about 4 to 6 weeks for production and delivery. Timing can vary depending on print size, finish, and order volume.</p><h3>Shipping Region</h3><p>This store currently ships to the United States and Canada.</p><h3>Packaging</h3><p>Prints are packaged securely for transit based on the selected size and finish.</p><h3>Order Help</h3><p>If you have questions about timing, delivery, or a specific order, please contact us before placing your order.</p><p><a class=\"button secondary\" href=\"/pages/contact\">Contact Us</a></p></div>"
+      }
+    }
+  },
+  "order": ["main", "shipping_content"]
+}

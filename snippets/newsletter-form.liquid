@@ -1,0 +1,6 @@
+{% form 'customer', class: 'newsletter-form' %}
+  <input type="hidden" name="contact[tags]" value="newsletter">
+  <label class="visually-hidden" for="{{ id | default: 'NewsletterEmail' }}">Email address</label>
+  <input id="{{ id | default: 'NewsletterEmail' }}" type="email" name="contact[email]" value="{{ form.email }}" autocomplete="email" placeholder="Email Address" required>
+  <button type="submit">{{ button_label | default: 'Subscribe' }}</button>
+{% endform %}

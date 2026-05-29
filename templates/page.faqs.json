@@ -1,0 +1,54 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page"
+    },
+    "faq": {
+      "type": "faq",
+      "settings": {
+        "eyebrow": "Help",
+        "heading": "Frequently Asked Questions",
+        "text": "Answers to common questions about prints, production, shipping, and ordering."
+      },
+      "blocks": {
+        "signed": {
+          "type": "question",
+          "settings": {
+            "question": "Are the prints signed and numbered?",
+            "answer": "<p>Yes. Limited-edition prints are signed and numbered by the artist.</p>"
+          }
+        },
+        "certificate": {
+          "type": "question",
+          "settings": {
+            "question": "Does my print include a certificate of authenticity?",
+            "answer": "<p>Yes. Each qualifying print includes a certificate of authenticity.</p>"
+          }
+        },
+        "production": {
+          "type": "question",
+          "settings": {
+            "question": "How long does production take?",
+            "answer": "<p>Each print is made to order. Production and delivery commonly take about 4 to 6 weeks.</p>"
+          }
+        },
+        "shipping": {
+          "type": "question",
+          "settings": {
+            "question": "Where do you ship?",
+            "answer": "<p>The store currently ships to the United States and Canada.</p>"
+          }
+        },
+        "help": {
+          "type": "question",
+          "settings": {
+            "question": "Can I ask for help choosing a print?",
+            "answer": "<p>Yes. Use the contact page if you need help choosing a print, size, or finish.</p>"
+          }
+        }
+      },
+      "block_order": ["signed", "certificate", "production", "shipping", "help"]
+    }
+  },
+  "order": ["main", "faq"]
+}

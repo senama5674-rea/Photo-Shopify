@@ -1,0 +1,22 @@
+<section class="simple-page">
+  <h1>{{ section.settings.heading }}</h1>
+</section>
+<section class="section">
+  <div class="page-width category-grid">
+    {%- for collection in collections -%}
+      <a class="category-card" href="{{ collection.url }}">
+        {%- if collection.image -%}{{ collection.image | image_url: width: 700 | image_tag: loading: 'lazy', alt: collection.title }}{%- endif -%}
+        <div class="category-card__label"><h3>{{ collection.title }}</h3><span class="cat-btn">Explore</span></div>
+      </a>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "List collections",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "View Collections" }
+  ]
+}
+{% endschema %}

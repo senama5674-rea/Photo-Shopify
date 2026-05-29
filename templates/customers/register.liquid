@@ -1,0 +1,15 @@
+<section class="simple-page">
+  <h1>Create Account</h1>
+</section>
+<section class="section">
+  <div class="page-width" style="max-width:560px">
+    {% form 'create_customer' %}
+      {{ form.errors | default_errors }}
+      <label>First name<input type="text" name="customer[first_name]" autocomplete="given-name" style="width:100%;background:var(--ink2);border:1px solid var(--border);color:var(--cream);padding:12px;margin:6px 0 14px"></label>
+      <label>Last name<input type="text" name="customer[last_name]" autocomplete="family-name" style="width:100%;background:var(--ink2);border:1px solid var(--border);color:var(--cream);padding:12px;margin:6px 0 14px"></label>
+      <label>Email<input type="email" name="customer[email]" autocomplete="email" style="width:100%;background:var(--ink2);border:1px solid var(--border);color:var(--cream);padding:12px;margin:6px 0 14px"></label>
+      <label>Password<input type="password" name="customer[password]" autocomplete="new-password" style="width:100%;background:var(--ink2);border:1px solid var(--border);color:var(--cream);padding:12px;margin:6px 0 14px"></label>
+      <button class="button" type="submit">Create Account</button>
+    {% endform %}
+  </div>
+</section>

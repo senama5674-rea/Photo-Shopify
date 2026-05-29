@@ -1,0 +1,96 @@
+{%- liquid
+  assign shop_menu = section.settings.shop_menu
+  assign main_menu = section.settings.main_menu
+  assign cta_url = section.settings.cta_link | default: routes.all_products_collection_url
+-%}
+
+<header class="site-header">
+  <div class="site-header__inner">
+    <a href="{{ routes.root_url }}" class="logo-wrap" aria-label="{{ shop.name }}">
+      {%- if settings.logo != blank -%}
+        {{ settings.logo | image_url: width: 240 | image_tag: class: 'logo-img', widths: '120, 180, 240', alt: shop.name }}
+      {%- else -%}
+        <span class="logo-name">{{ settings.brand_name | default: shop.name }}</span>
+        <span class="logo-sub">{{ settings.brand_subtitle }}</span>
+      {%- endif -%}
+    </a>
+
+    <nav class="nav" aria-label="Main navigation">
+      <div class="nav-shop">
+        <button class="nav-link nav-link--shop" type="button" aria-haspopup="true">
+          <span>{{ section.settings.shop_label }}</span>
+          <span class="nav-caret" aria-hidden="true"></span>
+        </button>
+        <div class="nav-dropdown">
+          {%- if shop_menu != blank -%}
+            {%- for link in shop_menu.links -%}<a href="{{ link.url }}">{{ link.title }}</a>{%- endfor -%}
+          {%- else -%}
+            <a href="{{ routes.all_products_collection_url }}">All Prints</a>
+            <a href="{{ routes.collections_url }}/under-the-sea-all">Under The Sea</a>
+            <a href="{{ routes.collections_url }}/natural-abstracts">Natural Abstracts</a>
+            <a href="{{ routes.collections_url }}/landscapes">Sun and Landscapes</a>
+            <a href="{{ routes.collections_url }}/celebrity">Celebrity</a>
+            <a href="{{ routes.collections_url }}/maps-and-things">Maps and Things</a>
+          {%- endif -%}
+        </div>
+      </div>
+      {%- if main_menu != blank -%}
+        {%- for link in main_menu.links -%}<a class="nav-link" href="{{ link.url }}">{{ link.title }}</a>{%- endfor -%}
+      {%- else -%}
+        <a class="nav-link" href="{{ section.settings.about_link | default: '/pages/about' }}">About the Artist</a>
+        <a class="nav-link" href="{{ section.settings.reviews_link | default: '/pages/reviews' }}">Reviews</a>
+        <a class="nav-link" href="{{ section.settings.contact_link | default: '/pages/contact' }}">Contact</a>
+      {%- endif -%}
+    </nav>
+
+    <div class="header-icons">
+      <a class="icon-button" href="{{ routes.search_url }}" aria-label="Search" data-search-open>{% render 'icon', icon: 'search' %}</a>
+      <a class="icon-button header-account" href="{{ routes.account_url }}" aria-label="Account">{% render 'icon', icon: 'account' %}</a>
+      <a class="icon-button" href="{{ routes.cart_url }}" aria-label="Cart" data-cart-open>
+        {% render 'icon', icon: 'cart' %}
+        {%- if cart.item_count > 0 -%}<span class="cart-badge">{{ cart.item_count }}</span>{%- endif -%}
+      </a>
+      {%- if section.settings.cta_label != blank -%}<a class="nav-cta" href="{{ cta_url }}">{{ section.settings.cta_label }}</a>{%- endif -%}
+      <button class="icon-button mobile-menu-button" type="button" data-mobile-menu-toggle aria-controls="MobileDrawer" aria-expanded="false" aria-label="Menu">{% render 'icon', icon: 'menu' %}</button>
+    </div>
+  </div>
+</header>
+
+<div id="MobileDrawer" class="mobile-drawer" data-mobile-drawer>
+  <a class="mobile-drawer__cta" href="{{ cta_url }}">{{ section.settings.cta_label | default: 'Shop Prints' }}</a>
+  {%- if shop_menu != blank -%}{%- for link in shop_menu.links -%}<a href="{{ link.url }}">{{ link.title }}</a>{%- endfor -%}{%- endif -%}
+  {%- if main_menu != blank -%}{%- for link in main_menu.links -%}<a href="{{ link.url }}">{{ link.title }}</a>{%- endfor -%}{%- else -%}
+    <a href="{{ section.settings.about_link | default: '/pages/about' }}">About the Artist</a><a href="{{ section.settings.reviews_link | default: '/pages/reviews' }}">Reviews</a><a href="{{ section.settings.contact_link | default: '/pages/contact' }}">Contact</a>
+  {%- endif -%}
+</div>
+
+<div class="predictive-search" data-predictive-search-modal aria-hidden="true">
+  <div class="predictive-search__panel" role="dialog" aria-modal="true" aria-label="Search">
+    <form class="predictive-search__form" action="{{ routes.search_url }}" method="get" role="search">
+      <input type="search" name="q" placeholder="Search prints" autocomplete="off" data-predictive-search-input>
+      <button class="button" type="submit">Search</button>
+      <button class="button secondary" type="button" data-search-close>Close</button>
+    </form>
+    <div class="predictive-search__results" data-predictive-search-results></div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "section-header-main",
+  "settings": [
+    { "type": "text", "id": "shop_label", "label": "Shop dropdown label", "default": "Shop Prints" },
+    { "type": "link_list", "id": "shop_menu", "label": "Shop dropdown menu" },
+    { "type": "link_list", "id": "main_menu", "label": "Main menu" },
+    { "type": "url", "id": "about_link", "label": "Fallback about link" },
+    { "type": "url", "id": "reviews_link", "label": "Fallback reviews link" },
+    { "type": "url", "id": "contact_link", "label": "Fallback contact link" },
+    { "type": "text", "id": "cta_label", "label": "CTA label", "default": "Shop Prints" },
+    { "type": "url", "id": "cta_link", "label": "CTA link" }
+  ],
+  "enabled_on": {
+    "groups": ["header"]
+  }
+}
+{% endschema %}

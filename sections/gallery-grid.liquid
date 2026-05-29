@@ -1,0 +1,36 @@
+<section class="section{% if section.settings.alt_background %} section-alt{% endif %}">
+  <div class="page-width">
+    <div class="section-header">
+      <span class="section-eyebrow">{{ section.settings.eyebrow }}</span>
+      <h2 class="section-title">{{ section.settings.heading }}</h2>
+      <p class="section-sub">{{ section.settings.text }}</p>
+    </div>
+    <div class="gallery-grid">
+      {%- for block in section.blocks -%}
+        <div class="gallery-grid__item" {{ block.shopify_attributes }}>
+          {%- if block.settings.image != blank -%}{{ block.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', alt: block.settings.caption }}{%- endif -%}
+          {%- if block.settings.caption != blank -%}<span>{{ block.settings.caption }}</span>{%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Gallery grid",
+  "settings": [
+    { "type": "checkbox", "id": "alt_background", "label": "Alternate background", "default": false },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "In The Details" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "A Closer Look" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Show artwork details, room views, or production moments." }
+  ],
+  "blocks": [
+    { "type": "image", "name": "Image", "settings": [
+      { "type": "image_picker", "id": "image", "label": "Image" },
+      { "type": "text", "id": "caption", "label": "Caption" }
+    ] }
+  ],
+  "presets": [{ "name": "Gallery grid", "blocks": [{ "type": "image" }, { "type": "image" }, { "type": "image" }] }]
+}
+{% endschema %}

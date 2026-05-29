@@ -1,0 +1,19 @@
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "settings": {}
+    },
+    "cart_drawer": {
+      "type": "cart-drawer",
+      "settings": {}
+    },
+    "newsletter_popup": {
+      "type": "newsletter-popup",
+      "settings": {}
+    }
+  },
+  "order": ["footer", "cart_drawer", "newsletter_popup"]
+}

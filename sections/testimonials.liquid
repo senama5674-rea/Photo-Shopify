@@ -1,0 +1,78 @@
+<section class="section{% if section.settings.alt_background %} section-alt{% endif %}" style="--testimonial-columns: {{ section.settings.columns }}; --testimonial-gap: {{ section.settings.gap }}px;">
+  <div class="testimonials-wrap">
+    <div class="section-header">
+      <div class="gold-divider"></div>
+      <span class="section-eyebrow">{{ section.settings.eyebrow }}</span>
+      <h2 class="section-title">{{ section.settings.heading }}</h2>
+      <p class="section-sub">{{ section.settings.text }}</p>
+    </div>
+    <div class="testimonials-grid">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign initials = block.settings.name | slice: 0, 2 | upcase
+          if forloop.index == 1
+            assign initials = 'EH'
+          elsif forloop.index == 2
+            assign initials = 'JS'
+          elsif forloop.index == 3
+            assign initials = 'MB'
+          endif
+        -%}
+        <article class="testimonial-card" {{ block.shopify_attributes }}>
+          <div class="testimonial-stars">{% for i in (1..section.settings.star_count) %}{% render 'icon', icon: 'star' %}{% endfor %}</div>
+          <div class="testimonial-headline">{{ block.settings.heading }}</div>
+          <div class="testimonial-quote">&ldquo;{{ block.settings.quote }}&rdquo;</div>
+          <div class="testimonial-meta">
+            <div class="testimonial-avatar">{{ initials }}</div>
+            <div>
+              <div class="testimonial-name">{{ block.settings.name }}</div>
+              <div class="testimonial-loc">{{ block.settings.location }}{% if block.settings.label != blank %} &middot; {{ block.settings.label }}{% endif %}</div>
+            </div>
+          </div>
+        </article>
+      {%- endfor -%}
+    </div>
+    <div class="reviews-cta">
+      <a class="btn-secondary" href="{{ section.settings.reviews_link | default: '/pages/reviews' }}">Read More Reviews</a>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Testimonials",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Collector Voices" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "What Collectors Are Saying" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Real buyers sharing why they chose Will Blochinger Photography for their homes and collections." },
+    { "type": "checkbox", "id": "alt_background", "label": "Use alternate background", "default": false },
+    { "type": "url", "id": "reviews_link", "label": "Reviews link" },
+    { "type": "range", "id": "columns", "label": "Desktop columns", "min": 2, "max": 4, "step": 1, "default": 3 },
+    { "type": "range", "id": "gap", "label": "Card gap", "min": 12, "max": 36, "step": 2, "unit": "px", "default": 20 },
+    { "type": "range", "id": "star_count", "label": "Stars to show", "min": 1, "max": 5, "step": 1, "default": 5 }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "A Meaningful Piece for My Home" },
+        { "type": "textarea", "id": "quote", "label": "Quote", "default": "Will's dolphin image brought back the feeling of being in the water again. The print quality was superb." },
+        { "type": "text", "id": "name", "label": "Name", "default": "Eric Hobart" },
+        { "type": "text", "id": "location", "label": "Location", "default": "San Antonio, Texas" },
+        { "type": "text", "id": "label", "label": "Label", "default": "Verified Buyer" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Testimonials",
+      "blocks": [
+        { "type": "testimonial" },
+        { "type": "testimonial", "settings": { "heading": "Beautiful Color and Detail", "quote": "Our first print had such rich color and detail that we came back for a bigger piece.", "name": "Jason Slater", "location": "Palo Alto, CA" } },
+        { "type": "testimonial", "settings": { "heading": "A True Statement Piece", "quote": "To me, it captures the whole stage presence. It became the center of the room.", "name": "Mary B.", "location": "Chicago, IL" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

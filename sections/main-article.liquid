@@ -1,0 +1,17 @@
+<article>
+  <section class="simple-page">
+    <h1>{{ article.title }}</h1>
+    <p class="section-sub">{{ article.published_at | date: '%B %d, %Y' }}</p>
+  </section>
+  {%- if article.image -%}<div class="page-width article-image">{{ article.image | image_url: width: 1400 | image_tag: loading: 'lazy', alt: article.title }}</div>{%- endif -%}
+  <section class="section">
+    <div class="page-width rte">{{ article.content }}</div>
+  </section>
+</article>
+
+{% schema %}
+{
+  "name": "Main article",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,78 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "primary_link": "/collections/all",
+        "secondary_link": "/collections",
+        "note": "Looking for a print from the main artist website? Contact us and we can help."
+      },
+      "blocks": {
+        "trust_1": { "type": "trust", "settings": { "text": "Signed and numbered" } },
+        "trust_2": { "type": "trust", "settings": { "text": "Certificate of authenticity" } },
+        "trust_3": { "type": "trust", "settings": { "text": "Ships to U.S. and Canada" } },
+        "trust_4": { "type": "trust", "settings": { "text": "Multiple sizes and finishes" } }
+      },
+      "block_order": ["trust_1", "trust_2", "trust_3", "trust_4"]
+    },
+    "trust": {
+      "type": "trust-bar",
+      "blocks": {
+        "item_1": { "type": "item", "settings": { "icon": "check", "heading": "Signed and Numbered Prints", "text": "Each print is part of a limited edition." } },
+        "item_2": { "type": "item", "settings": { "icon": "certificate", "heading": "Certificate of Authenticity", "text": "Proof that your print is official." } },
+        "item_3": { "type": "item", "settings": { "icon": "star", "heading": "Made to Order", "text": "Printed carefully after your order is placed." } },
+        "item_4": { "type": "item", "settings": { "icon": "truck", "heading": "Ships to U.S. and Canada", "text": "Secure shipping for your artwork." } }
+      },
+      "block_order": ["item_1", "item_2", "item_3", "item_4"]
+    },
+    "categories": {
+      "type": "category-grid",
+      "blocks": {
+        "cat_1": { "type": "category", "settings": { "title": "Under the Sea", "link": "/collections/under-the-sea-all" } },
+        "cat_2": { "type": "category", "settings": { "title": "Natural Abstracts", "link": "/collections/natural-abstracts" } },
+        "cat_3": { "type": "category", "settings": { "title": "Sun and Landscapes", "link": "/collections/landscapes" } },
+        "cat_4": { "type": "category", "settings": { "title": "Celebrity", "link": "/collections/celebrity" } },
+        "cat_5": { "type": "category", "settings": { "title": "Maps and Things", "link": "/collections/maps-and-things" } }
+      },
+      "block_order": ["cat_1", "cat_2", "cat_3", "cat_4", "cat_5"]
+    },
+    "featured": { "type": "featured-collection", "settings": { "heading": "Featured Fine Art Prints", "view_all_label": "View All Prints" } },
+    "undersea": { "type": "featured-collection", "settings": { "heading": "Under The Sea Prints", "eyebrow": "Under The Sea", "text": "Bring the beauty of the ocean into your home with signed underwater photography prints.", "view_all_label": "View Under The Sea Prints" } },
+    "testimonials": {
+      "type": "testimonials",
+      "blocks": {
+        "review_1": { "type": "testimonial", "settings": { "heading": "A Meaningful Piece for My Home", "quote": "I've been a diver for over fifty years. Will's dolphin image brought back the feeling of being in the water again. The print quality was superb, and I have since bought three more pieces.", "name": "Eric Hobart", "location": "San Antonio, Texas", "label": "Verified Buyer" } },
+        "review_2": { "type": "testimonial", "settings": { "heading": "Beautiful Color and Detail", "quote": "Our first print had such rich color and detail that we came back for a bigger piece. The hardest part was deciding which print to get.", "name": "Jason Slater", "location": "Palo Alto, CA", "label": "Print Collector" } },
+        "review_3": { "type": "testimonial", "settings": { "heading": "A True Statement Piece", "quote": "I have this image as the center of my shrine to one of the greatest musicians of all time. To me, it captures his whole stage presence.", "name": "Mary B.", "location": "Chicago, IL", "label": "Verified Buyer" } }
+      },
+      "block_order": ["review_1", "review_2", "review_3"]
+    },
+    "why": {
+      "type": "why-buy",
+      "blocks": {
+        "benefit_1": { "type": "benefit", "settings": { "icon": "pen", "text": "Signed Prints" } },
+        "benefit_2": { "type": "benefit", "settings": { "icon": "leaf", "text": "Numbered Editions" } },
+        "benefit_3": { "type": "benefit", "settings": { "icon": "certificate", "text": "Certificate Included" } },
+        "benefit_4": { "type": "benefit", "settings": { "icon": "image", "text": "Made to Order" } },
+        "benefit_5": { "type": "benefit", "settings": { "icon": "briefcase", "text": "Multiple Sizes" } },
+        "benefit_6": { "type": "benefit", "settings": { "icon": "star", "text": "Premium Finishes" } },
+        "benefit_7": { "type": "benefit", "settings": { "icon": "shield", "text": "Official Store" } },
+        "benefit_8": { "type": "benefit", "settings": { "icon": "truck", "text": "U.S. & Canada Shipping" } }
+      },
+      "block_order": ["benefit_1", "benefit_2", "benefit_3", "benefit_4", "benefit_5", "benefit_6", "benefit_7", "benefit_8"]
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "faq_1": { "type": "question", "settings": { "question": "Are the prints signed and numbered?", "answer": "<p>Yes. Each limited-edition print is signed and numbered by the artist.</p>" } },
+        "faq_2": { "type": "question", "settings": { "question": "Does my print come with a certificate?", "answer": "<p>Yes. Each print comes with a certificate of authenticity.</p>" } },
+        "faq_3": { "type": "question", "settings": { "question": "How long does my order take?", "answer": "<p>Each print is made to order. Production and shipping can take about 4 to 6 weeks.</p>" } },
+        "faq_4": { "type": "question", "settings": { "question": "Where do you ship?", "answer": "<p>The store currently ships to the United States and Canada.</p>" } },
+        "faq_5": { "type": "question", "settings": { "question": "Can I request a photo from your main artist website?", "answer": "<p>Yes. Reach out if you saw a photo that is not listed in the store.</p>" } }
+      },
+      "block_order": ["faq_1", "faq_2", "faq_3", "faq_4", "faq_5"]
+    },
+    "cta": { "type": "final-cta", "settings": { "primary_link": "/collections/all", "secondary_link": "/collections" } }
+  },
+  "order": ["hero", "trust", "categories", "featured", "undersea", "testimonials", "why", "faq", "cta"]
+}

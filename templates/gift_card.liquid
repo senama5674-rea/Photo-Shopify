@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>{{ gift_card.initial_value | money }} gift card for {{ shop.name }}</title>
+    {{ content_for_header }}
+    {{ 'theme.css' | asset_url | stylesheet_tag }}
+  </head>
+  <body>
+    <main class="simple-page">
+      <h1>{{ shop.name }} Gift Card</h1>
+      <p class="section-sub">{{ gift_card.initial_value | money }}</p>
+      <p style="font-size:22px;letter-spacing:.12em">{{ gift_card.code | format_code }}</p>
+      <a class="button" href="{{ shop.url }}">Visit Store</a>
+    </main>
+  </body>
+</html>

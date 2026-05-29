@@ -1,0 +1,31 @@
+{%- if section.settings.announcement_text != blank -%}
+  <div class="announce">
+    <span class="desktop-copy">
+      {%- assign desktop_announcement_parts = section.settings.announcement_text | split: ' - ' -%}
+      {%- for part in desktop_announcement_parts -%}
+        <span class="announce-text">{{ part }}</span>{%- unless forloop.last -%}<span class="announce-dot" aria-hidden="true">&middot;</span>{%- endunless -%}
+      {%- endfor -%}
+    </span>
+    <span class="mobile-copy">
+      {%- assign mobile_announcement = section.settings.announcement_mobile_text | default: section.settings.announcement_text -%}
+      {%- assign mobile_announcement_parts = mobile_announcement | split: ' - ' -%}
+      {%- for part in mobile_announcement_parts -%}
+        <span class="announce-text">{{ part }}</span>{%- unless forloop.last -%}<span class="announce-dot" aria-hidden="true">&middot;</span>{%- endunless -%}
+      {%- endfor -%}
+    </span>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Announcement bar",
+  "class": "section-announcement-bar",
+  "settings": [
+    { "type": "text", "id": "announcement_text", "label": "Desktop announcement", "default": "Official Fine Art Print Store - Signed Limited Edition Prints - Ships to U.S. & Canada" },
+    { "type": "text", "id": "announcement_mobile_text", "label": "Mobile announcement", "default": "Official Print Store - Ships to U.S. & Canada" }
+  ],
+  "enabled_on": {
+    "groups": ["header"]
+  }
+}
+{% endschema %}

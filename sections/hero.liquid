@@ -1,0 +1,85 @@
+{%- liquid
+  assign hero_background = ''
+  if section.settings.image != blank
+    assign hero_background = section.settings.image | image_url: width: 2400
+  endif
+-%}
+<section class="hero">
+  <div class="hero-bg"{% if hero_background != blank %} style="background-image: linear-gradient(105deg,rgba(10,10,9,0.88) 0%,rgba(10,10,9,0.55) 55%,rgba(10,10,9,0.3) 100%), url('{{ hero_background }}');"{% endif %}></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">{{ section.settings.eyebrow }}</div>
+    <h1 class="hero-title">
+      Shop Signed<br>
+      Fine Art Prints<br>
+      <em>by Will Blochinger</em>
+    </h1>
+    <p class="hero-sub">{{ section.settings.text }}</p>
+    <div class="hero-trust">
+      {%- for block in section.blocks -%}
+        <div class="trust-item" {{ block.shopify_attributes }}>
+          {% render 'icon', icon: 'check' %}
+          {{ block.settings.text }}
+        </div>
+      {%- endfor -%}
+    </div>
+    <div class="hero-actions">
+      {%- if section.settings.primary_link != blank -%}
+        <a class="btn-primary" href="{{ section.settings.primary_link }}">
+          {{ section.settings.primary_label }}
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      {%- endif -%}
+      {%- if section.settings.secondary_link != blank -%}<a class="btn-secondary" href="{{ section.settings.secondary_link }}">{{ section.settings.secondary_label }}</a>{%- endif -%}
+    </div>
+    {%- if section.settings.note != blank -%}
+      <p class="hero-note">Looking for a print from the main artist website? <a href="{{ section.settings.contact_link | default: '/pages/contact' }}">Contact us</a> and we can help.</p>
+    {%- endif -%}
+  </div>
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Fine art hero",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Background image" },
+    { "type": "range", "id": "hero_height", "label": "Hero height", "min": 60, "max": 100, "step": 5, "unit": "vh", "default": 90 },
+    { "type": "select", "id": "content_alignment", "label": "Content alignment", "default": "left", "options": [
+      { "value": "left", "label": "Left" },
+      { "value": "center", "label": "Center" },
+      { "value": "right", "label": "Right" }
+    ] },
+    { "type": "range", "id": "content_width", "label": "Content width", "min": 520, "max": 980, "step": 20, "unit": "px", "default": 760 },
+    { "type": "range", "id": "heading_scale", "label": "Heading scale", "min": 80, "max": 130, "step": 5, "unit": "%", "default": 100 },
+    { "type": "range", "id": "overlay_opacity", "label": "Overlay strength", "min": 20, "max": 95, "step": 5, "unit": "%", "default": 90 },
+    { "type": "range", "id": "trust_columns", "label": "Trust columns", "min": 2, "max": 4, "step": 1, "default": 4 },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Official Fine Art Print Store" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Shop Signed Fine Art Prints by Will Blochinger" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Bring striking underwater, landscape, and exclusive art photography into your home with limited-edition prints that are numbered, signed, and made to order." },
+    { "type": "text", "id": "primary_label", "label": "Primary button", "default": "Shop Prints" },
+    { "type": "url", "id": "primary_link", "label": "Primary link" },
+    { "type": "text", "id": "secondary_label", "label": "Secondary button", "default": "View Collections" },
+    { "type": "url", "id": "secondary_link", "label": "Secondary link" },
+    { "type": "url", "id": "contact_link", "label": "Contact link" },
+    { "type": "textarea", "id": "note", "label": "Helper note", "default": "Looking for a print from the main artist website? Contact us and we can help." }
+  ],
+  "blocks": [
+    { "type": "trust", "name": "Trust point", "settings": [{ "type": "text", "id": "text", "label": "Text", "default": "Signed and numbered" }] }
+  ],
+  "presets": [
+    {
+      "name": "Fine art hero",
+      "blocks": [
+        { "type": "trust", "settings": { "text": "Signed and numbered" } },
+        { "type": "trust", "settings": { "text": "Certificate of authenticity" } },
+        { "type": "trust", "settings": { "text": "Ships to U.S. and Canada" } },
+        { "type": "trust", "settings": { "text": "Multiple sizes and finishes" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

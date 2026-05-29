@@ -1,0 +1,58 @@
+<aside class="cart-drawer" data-cart-drawer aria-hidden="true">
+  <div class="cart-drawer__overlay" data-cart-close></div>
+  <div class="cart-drawer__panel" role="dialog" aria-modal="true" aria-labelledby="CartDrawerTitle" tabindex="-1">
+    <div class="cart-drawer__header">
+      <div>
+        <p class="section-eyebrow">{{ section.settings.eyebrow }}</p>
+        <h2 id="CartDrawerTitle">{{ section.settings.heading }}</h2>
+      </div>
+      <button class="popup__close" type="button" data-cart-close aria-label="Close">&times;</button>
+    </div>
+
+    <div class="cart-drawer__content" data-cart-drawer-content>
+      {% render 'cart-drawer-items' %}
+    </div>
+
+    {%- if section.settings.upsell_product != blank or section.settings.help_link != blank -%}
+      <div class="cart-drawer__upsells">
+        {%- if section.settings.upsell_product != blank -%}
+          {%- assign upsell = section.settings.upsell_product -%}
+          <div class="cart-upsell">
+            <div>
+              <p class="cart-upsell__eyebrow">{{ section.settings.upsell_eyebrow }}</p>
+              <a class="cart-upsell__title" href="{{ upsell.url }}">{{ upsell.title }}</a>
+              <div class="cart-upsell__price">{{ upsell.price | money }}</div>
+            </div>
+            {%- if upsell.featured_image -%}
+              <a href="{{ upsell.url }}">{{ upsell.featured_image | image_url: width: 180 | image_tag: loading: 'lazy', alt: upsell.title }}</a>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+        {%- if section.settings.help_link != blank -%}
+          <a class="cart-help" href="{{ section.settings.help_link }}">
+            <span>{{ section.settings.help_heading }}</span>
+            <small>{{ section.settings.help_text }}</small>
+          </a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</aside>
+
+{% schema %}
+{
+  "name": "Cart drawer",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Collector Cart" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Your Print Selection" },
+    { "type": "product", "id": "upsell_product", "label": "Manual upsell product" },
+    { "type": "text", "id": "upsell_eyebrow", "label": "Upsell label", "default": "Collector Favorite" },
+    { "type": "text", "id": "help_heading", "label": "Help heading", "default": "Need help choosing?" },
+    { "type": "text", "id": "help_text", "label": "Help text", "default": "Ask about the right print, size, or finish." },
+    { "type": "url", "id": "help_link", "label": "Help link" }
+  ],
+  "enabled_on": {
+    "groups": ["footer"]
+  }
+}
+{% endschema %}

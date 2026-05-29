@@ -1,0 +1,16 @@
+<section class="simple-page">
+  <h1>{{ order.name }}</h1>
+  <p class="section-sub">{{ order.created_at | date: '%B %d, %Y' }}</p>
+</section>
+<section class="section">
+  <div class="page-width">
+    {%- for line_item in order.line_items -%}
+      <div class="cart-item">
+        <div>{{ line_item.title }}</div>
+        <div>{{ line_item.quantity }}</div>
+        <div>{{ line_item.final_line_price | money }}</div>
+      </div>
+    {%- endfor -%}
+    <p><strong>Total:</strong> {{ order.total_price | money }}</p>
+  </div>
+</section>

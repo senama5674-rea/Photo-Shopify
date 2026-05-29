@@ -1,0 +1,38 @@
+<section class="section section-alt" data-product-recommendations data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ section.settings.products_to_show }}&intent=related">
+  <div class="page-width">
+    <div class="products-header">
+      <div>
+        <span class="section-eyebrow">{{ section.settings.eyebrow }}</span>
+        <h2>{{ section.settings.heading }}</h2>
+        <p class="section-sub">{{ section.settings.text }}</p>
+      </div>
+    </div>
+    <div class="products-grid" data-recommendations-grid>
+      {%- if recommendations.performed and recommendations.products_count > 0 -%}
+        {%- for recommended in recommendations.products limit: section.settings.products_to_show -%}
+          {% render 'product-card', product_card: recommended %}
+        {%- endfor -%}
+      {%- elsif section.settings.fallback_collection != blank -%}
+        {%- for fallback_product in section.settings.fallback_collection.products limit: section.settings.products_to_show -%}
+          {%- unless fallback_product.id == product.id -%}
+            {% render 'product-card', product_card: fallback_product %}
+          {%- endunless -%}
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product recommendations",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "You May Also Like" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Explore More Signed Prints" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Recommended prints and collector favorites to keep browsing." },
+    { "type": "collection", "id": "fallback_collection", "label": "Fallback collection" },
+    { "type": "range", "id": "products_to_show", "label": "Products to show", "min": 2, "max": 8, "step": 1, "default": 4 }
+  ],
+  "presets": [{ "name": "Product recommendations" }]
+}
+{% endschema %}

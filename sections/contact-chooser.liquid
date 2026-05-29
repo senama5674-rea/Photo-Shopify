@@ -1,0 +1,38 @@
+<section class="section">
+  <div class="page-width">
+    <div class="section-header">
+      <span class="section-eyebrow">{{ section.settings.eyebrow }}</span>
+      <h2 class="section-title">{{ section.settings.heading }}</h2>
+      <p class="section-sub">{{ section.settings.text }}</p>
+    </div>
+    <div class="contact-chooser">
+      {%- for block in section.blocks -%}
+        <a class="contact-chooser__card" href="{{ block.settings.link }}" {{ block.shopify_attributes }}>
+          <h3>{{ block.settings.heading }}</h3>
+          <p>{{ block.settings.text }}</p>
+          <span>{{ block.settings.label }}</span>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Contact chooser",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Need Help?" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "How Can We Help You Choose?" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Give unsure shoppers a clear path before they leave." }
+  ],
+  "blocks": [
+    { "type": "card", "name": "Card", "settings": [
+      { "type": "text", "id": "heading", "label": "Heading", "default": "Find the Right Print" },
+      { "type": "textarea", "id": "text", "label": "Text", "default": "Ask for help choosing a piece for your room." },
+      { "type": "text", "id": "label", "label": "Link label", "default": "Contact Us" },
+      { "type": "url", "id": "link", "label": "Link" }
+    ] }
+  ],
+  "presets": [{ "name": "Contact chooser", "blocks": [{ "type": "card" }, { "type": "card" }, { "type": "card" }] }]
+}
+{% endschema %}

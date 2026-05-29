@@ -1,0 +1,26 @@
+<section class="section section-alt">
+  <div class="page-width featured-review">
+    <div class="featured-review__image">
+      {%- if section.settings.image != blank -%}{{ section.settings.image | image_url: width: 900 | image_tag: loading: 'lazy', alt: section.settings.heading }}{%- endif -%}
+    </div>
+    <div>
+      <div class="stars">{% for i in (1..5) %}{% render 'icon', icon: 'star' %}{% endfor %}</div>
+      <h2>{{ section.settings.heading }}</h2>
+      <blockquote>{{ section.settings.quote }}</blockquote>
+      <p>{{ section.settings.name }}</p>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured review",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "A Meaningful Piece for My Home" },
+    { "type": "textarea", "id": "quote", "label": "Quote", "default": "The print quality was superb, and the piece brought back the feeling of being in the water again." },
+    { "type": "text", "id": "name", "label": "Name", "default": "Verified collector" }
+  ],
+  "presets": [{ "name": "Featured review" }]
+}
+{% endschema %}

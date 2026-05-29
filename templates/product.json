@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "main": { "type": "main-product" },
+    "accordions": { "type": "product-accordions" },
+    "related": { "type": "product-recommendations" },
+    "cta": { "type": "product-final-cta" }
+  },
+  "order": ["main", "accordions", "related", "cta"]
+}

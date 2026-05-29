@@ -1,0 +1,54 @@
+<section class="section{% if section.settings.alt_background %} section-alt{% endif %}" style="--faq-width: {{ section.settings.content_width }}px;">
+  <div class="faq-section-inner">
+    <div class="section-header">
+      <div class="gold-divider"></div>
+      <span class="section-eyebrow">{{ section.settings.eyebrow }}</span>
+      <h2 class="section-title">{{ section.settings.heading }}</h2>
+      <p class="section-sub">{{ section.settings.text }}</p>
+    </div>
+    <div class="faq-wrap">
+      {%- for block in section.blocks -%}
+        <details class="faq-item" {{ block.shopify_attributes }}>
+          <summary class="faq-question">
+            {{ block.settings.question }}
+            <span class="faq-icon">{% render 'icon', icon: 'plus' %}</span>
+          </summary>
+          <div class="faq-answer">
+            <div class="faq-answer-inner">{{ block.settings.answer }}</div>
+          </div>
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "FAQ",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Before You Order" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Common Questions Before You Order" },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "A few quick answers to help you feel confident before choosing your print." },
+    { "type": "checkbox", "id": "alt_background", "label": "Use alternate background", "default": false },
+    { "type": "range", "id": "content_width", "label": "FAQ width", "min": 640, "max": 1100, "step": 20, "unit": "px", "default": 760 }
+  ],
+  "blocks": [
+    { "type": "question", "name": "Question", "settings": [
+      { "type": "text", "id": "question", "label": "Question", "default": "Are the prints signed and numbered?" },
+      { "type": "richtext", "id": "answer", "label": "Answer", "default": "<p>Yes. Each limited-edition print is signed and numbered by the artist.</p>" }
+    ] }
+  ],
+  "presets": [
+    {
+      "name": "FAQ",
+      "blocks": [
+        { "type": "question" },
+        { "type": "question", "settings": { "question": "Does my print come with a certificate?", "answer": "<p>Yes. Each print comes with a certificate of authenticity.</p>" } },
+        { "type": "question", "settings": { "question": "How long does my order take?", "answer": "<p>Each print is made to order. Production and shipping can take about 4 to 6 weeks.</p>" } },
+        { "type": "question", "settings": { "question": "Where do you ship?", "answer": "<p>The store currently ships to the United States and Canada.</p>" } },
+        { "type": "question", "settings": { "question": "Can I request a photo from your main artist website?", "answer": "<p>Yes. Reach out if you saw a photo that is not listed in the store.</p>" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

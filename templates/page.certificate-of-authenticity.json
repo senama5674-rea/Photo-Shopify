@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-page"
+    },
+    "certificate_content": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<div class=\"rte\"><h2>Certificate of Authenticity</h2><p>A certificate of authenticity helps document the origin and edition details of your fine art print.</p><h3>What It Confirms</h3><p>The certificate may include the artwork title, artist name, edition information, and authenticity details for the print.</p><h3>Limited Editions</h3><p>For signed limited-edition prints, the certificate supports the collectible nature of the work and helps identify the print as part of the official edition.</p><h3>Included With Your Print</h3><p>Qualifying fine art print orders include a certificate of authenticity with the order.</p><h3>Questions</h3><p>If you need details about a specific artwork or edition, contact us before ordering.</p><p><a class=\"button secondary\" href=\"/pages/contact\">Contact Us</a></p></div>"
+      }
+    }
+  },
+  "order": ["main", "certificate_content"]
+}

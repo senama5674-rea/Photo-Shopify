@@ -1,0 +1,32 @@
+<section class="section{% if section.settings.alt_background %} section-alt{% endif %}">
+  <div class="page-width editorial-split editorial-split--{{ section.settings.image_position }}">
+    <div class="editorial-split__media">
+      {%- if section.settings.image != blank -%}
+        {{ section.settings.image | image_url: width: 1200 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 50vw, 100vw', widths: '500, 800, 1200', alt: section.settings.heading }}
+      {%- endif -%}
+    </div>
+    <div class="editorial-split__content">
+      <span class="section-eyebrow">{{ section.settings.eyebrow }}</span>
+      <h2 class="section-title">{{ section.settings.heading }}</h2>
+      <div class="section-sub">{{ section.settings.text }}</div>
+      {%- if section.settings.button_link != blank -%}<a class="button" href="{{ section.settings.button_link }}">{{ section.settings.button_label }}</a>{%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Editorial split",
+  "settings": [
+    { "type": "checkbox", "id": "alt_background", "label": "Alternate background", "default": false },
+    { "type": "select", "id": "image_position", "label": "Image position", "default": "left", "options": [{ "value": "left", "label": "Left" }, { "value": "right", "label": "Right" }] },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Artist Note" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Prints Made to Feel Personal" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Use this section to tell the story behind the work, explain the process, or guide collectors toward the right print.</p>" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop Prints" },
+    { "type": "url", "id": "button_link", "label": "Button link" }
+  ],
+  "presets": [{ "name": "Editorial split" }]
+}
+{% endschema %}

@@ -1,0 +1,125 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Photo_Studio",
+    "theme_version": "1.0.0",
+    "theme_author": "Waqas Web Services",
+    "theme_documentation_url": "https://shopify.dev/docs/storefronts/themes",
+    "theme_support_url": "https://help.shopify.com/"
+  },
+  {
+    "name": "Brand",
+    "settings": [
+      { "type": "image_picker", "id": "logo", "label": "Logo" },
+      { "type": "image_picker", "id": "favicon", "label": "Favicon" },
+      { "type": "text", "id": "brand_name", "label": "Brand name", "default": "Will Blochinger" },
+      { "type": "text", "id": "brand_subtitle", "label": "Brand subtitle", "default": "Photography" },
+      { "type": "textarea", "id": "brand_statement", "label": "Brand statement", "default": "Signed limited-edition photography prints for collectors, interiors, and art-led spaces." },
+      { "type": "text", "id": "collector_phone", "label": "Collector support phone" },
+      { "type": "text", "id": "collector_email", "label": "Collector support email" },
+      { "type": "url", "id": "artist_website_url", "label": "Artist website URL" },
+      { "type": "url", "id": "instagram_url", "label": "Instagram URL" },
+      { "type": "url", "id": "facebook_url", "label": "Facebook URL" }
+    ]
+  },
+  {
+    "name": "Colors",
+    "settings": [
+      { "type": "color", "id": "color_background", "label": "Background", "default": "#0a0a09" },
+      { "type": "color", "id": "color_surface", "label": "Surface", "default": "#111110" },
+      { "type": "color", "id": "color_surface_alt", "label": "Alternate surface", "default": "#1a1916" },
+      { "type": "color", "id": "color_border", "label": "Border", "default": "#2a2825" },
+      { "type": "color", "id": "color_text", "label": "Text", "default": "#e8e4dc" },
+      { "type": "color", "id": "color_text_muted", "label": "Muted text", "default": "#c8c2b4" },
+      { "type": "color", "id": "color_text_subtle", "label": "Subtle text", "default": "#9a9284" },
+      { "type": "color", "id": "color_accent", "label": "Accent", "default": "#c9a84c" },
+      { "type": "color", "id": "color_accent_dark", "label": "Accent dark", "default": "#a8862e" },
+      { "type": "select", "id": "surface_depth", "label": "Surface depth", "default": "flat", "options": [
+        { "value": "flat", "label": "Flat" },
+        { "value": "deep", "label": "Elevated" }
+      ] },
+      { "type": "select", "id": "media_treatment", "label": "Media treatment", "default": "clean", "options": [
+        { "value": "clean", "label": "Clean" },
+        { "value": "framed", "label": "Fine border" },
+        { "value": "soft", "label": "Soft editorial" }
+      ] }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      { "type": "select", "id": "heading_style", "label": "Heading style", "default": "editorial", "options": [
+        { "value": "editorial", "label": "Editorial serif" },
+        { "value": "classic", "label": "Classic" },
+        { "value": "minimal", "label": "Minimal" }
+      ] },
+      { "type": "range", "id": "heading_scale", "min": 85, "max": 125, "step": 5, "unit": "%", "label": "Heading scale", "default": 100 },
+      { "type": "range", "id": "body_scale", "min": 90, "max": 110, "step": 5, "unit": "%", "label": "Body scale", "default": 100 },
+      { "type": "range", "id": "section_header_width", "min": 620, "max": 980, "step": 20, "unit": "px", "label": "Section header width", "default": 760 }
+    ]
+  },
+  {
+    "name": "Layout",
+    "settings": [
+      { "type": "range", "id": "page_width", "min": 1000, "max": 1600, "step": 20, "unit": "px", "label": "Page width", "default": 1280 },
+      { "type": "range", "id": "container_padding", "min": 24, "max": 80, "step": 4, "unit": "px", "label": "Desktop side padding", "default": 52 },
+      { "type": "range", "id": "section_spacing", "min": 36, "max": 120, "step": 4, "unit": "px", "label": "Section spacing", "default": 72 },
+      { "type": "range", "id": "card_radius", "min": 0, "max": 8, "step": 1, "unit": "px", "label": "Card radius", "default": 0 },
+      { "type": "select", "id": "product_card_density", "label": "Product card density", "default": "comfortable", "options": [
+        { "value": "compact", "label": "Compact" },
+        { "value": "comfortable", "label": "Comfortable" },
+        { "value": "editorial", "label": "Editorial" }
+      ] },
+      { "type": "select", "id": "button_style", "label": "Button style", "default": "solid", "options": [
+        { "value": "solid", "label": "Solid" },
+        { "value": "outline", "label": "Outline" }
+      ] },
+      { "type": "range", "id": "button_radius", "min": 0, "max": 24, "step": 2, "unit": "px", "label": "Button radius", "default": 0 },
+      { "type": "range", "id": "button_min_height", "min": 42, "max": 60, "step": 2, "unit": "px", "label": "Button height", "default": 46 },
+      { "type": "checkbox", "id": "enable_button_arrow", "label": "Show arrow on buttons", "default": false }
+    ]
+  },
+  {
+    "name": "Performance",
+    "settings": [
+      { "type": "checkbox", "id": "enable_predictive_search", "label": "Enable predictive search", "default": true },
+      { "type": "checkbox", "id": "enable_scroll_reveal", "label": "Enable scroll reveal animations", "default": true },
+      { "type": "checkbox", "id": "enable_grain_overlay", "label": "Enable grain overlay", "default": true },
+      { "type": "checkbox", "id": "lazy_load_below_fold", "label": "Lazy load below-fold media", "default": true },
+      { "type": "checkbox", "id": "preload_featured_media", "label": "Preload primary media", "default": true }
+    ]
+  },
+  {
+    "name": "Products and cart",
+    "settings": [
+      { "type": "text", "id": "default_product_badge", "label": "Default product badge", "default": "Limited Edition" },
+      { "type": "text", "id": "default_product_trust_label", "label": "Default product trust label", "default": "Signed Limited Edition" },
+      { "type": "checkbox", "id": "ajax_cart", "label": "Use AJAX cart add", "default": true },
+      { "type": "textarea", "id": "cart_trust_copy", "label": "Cart trust copy", "default": "Your print includes signed limited-edition artwork, certificate of authenticity, made-to-order production, and secure checkout." },
+      { "type": "text", "id": "cart_progress_text", "label": "Cart progress text", "default": "Made to order. Please allow about 4 to 6 weeks for production and delivery." },
+      { "type": "range", "id": "cart_progress_goal", "label": "Progress goal", "min": 0, "max": 50, "step": 5, "unit": "$", "default": 0 },
+      { "type": "checkbox", "id": "show_payment_icons", "label": "Show payment icons", "default": true },
+      { "type": "text", "id": "shipping_promise", "label": "Shipping promise", "default": "Secure shipping to the U.S. and Canada" },
+      { "type": "text", "id": "returns_promise", "label": "Returns / support promise", "default": "Collector support before and after purchase" }
+    ]
+  },
+  {
+    "name": "SEO and sharing",
+    "settings": [
+      { "type": "image_picker", "id": "social_share_image", "label": "Default social sharing image" },
+      { "type": "text", "id": "meta_title_suffix", "label": "Meta title suffix", "default": "Official Fine Art Print Store" },
+      { "type": "textarea", "id": "default_meta_description", "label": "Default meta description", "default": "Shop signed limited-edition photography prints by Will Blochinger, made to order for collectors and interiors." }
+    ]
+  },
+  {
+    "name": "Newsletter popup",
+    "settings": [
+      { "type": "checkbox", "id": "enable_exit_popup", "label": "Enable exit-intent popup", "default": true },
+      { "type": "image_picker", "id": "popup_image", "label": "Popup image" },
+      { "type": "text", "id": "popup_heading", "label": "Popup heading", "default": "Thinking About a Print?" },
+      { "type": "textarea", "id": "popup_text", "label": "Popup text", "default": "Join my collector list and get 10% off your first fine art print." },
+      { "type": "text", "id": "popup_button", "label": "Popup button", "default": "Send Me the Code" },
+      { "type": "range", "id": "popup_mobile_delay", "label": "Mobile delay", "min": 5, "max": 60, "step": 1, "unit": "s", "default": 18 }
+    ]
+  }
+]

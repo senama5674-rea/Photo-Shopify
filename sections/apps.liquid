@@ -1,0 +1,13 @@
+<div class="section page-width">
+  {%- for block in section.blocks -%}
+    {% render block %}
+  {%- endfor -%}
+</div>
+
+{% schema %}
+{
+  "name": "App wrapper",
+  "blocks": [{ "type": "@app" }],
+  "presets": [{ "name": "App wrapper" }]
+}
+{% endschema %}

@@ -1,0 +1,12 @@
+<section class="simple-page"><h1>Activate Account</h1></section>
+<section class="section">
+  <div class="page-width" style="max-width:520px">
+    {% form 'activate_customer_password' %}
+      {{ form.errors | default_errors }}
+      <label>Password<input type="password" name="customer[password]" style="width:100%;background:var(--ink2);border:1px solid var(--border);color:var(--cream);padding:12px;margin:6px 0 14px"></label>
+      <label>Confirm password<input type="password" name="customer[password_confirmation]" style="width:100%;background:var(--ink2);border:1px solid var(--border);color:var(--cream);padding:12px;margin:6px 0 14px"></label>
+      <button class="button" type="submit">Activate Account</button>
+      <button class="button secondary" type="submit" name="decline">Decline Invitation</button>
+    {% endform %}
+  </div>
+</section>

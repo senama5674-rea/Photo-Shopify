@@ -1,0 +1,16 @@
+<section class="simple-page">
+  <h1>Addresses</h1>
+</section>
+<section class="section">
+  <div class="page-width">
+    {%- for address in customer.addresses -%}
+      <div class="cart-trust">
+        {{ address | format_address }}
+        <form method="post" action="{{ routes.account_addresses_url }}/{{ address.id }}">
+          <input type="hidden" name="_method" value="delete">
+          <button class="button secondary" type="submit">Delete</button>
+        </form>
+      </div>
+    {%- endfor -%}
+  </div>
+</section>

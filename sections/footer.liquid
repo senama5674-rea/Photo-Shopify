@@ -1,0 +1,102 @@
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="{{ routes.root_url }}" class="logo-wrap">
+        <span class="logo-name">{{ settings.brand_name | default: shop.name }}</span>
+        <span class="logo-sub">{{ settings.brand_subtitle }}</span>
+      </a>
+      <p class="footer-brand-text">{{ section.settings.brand_text }}</p>
+      <span class="footer-brand-sub">{{ section.settings.brand_sub }}</span>
+    </div>
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'link_column' -%}
+        <div class="footer-col" {{ block.shopify_attributes }}>
+          <h4>{{ block.settings.heading }}</h4>
+          {%- if block.settings.menu != blank -%}
+            {%- for link in block.settings.menu.links -%}<a href="{{ link.url }}">{{ link.title }}</a>{%- endfor -%}
+          {%- else -%}
+            <a href="{{ routes.all_products_collection_url }}">Shop All Prints</a>
+            <a href="{{ section.settings.contact_link | default: '/pages/contact' }}">Contact</a>
+            {%- if settings.artist_website_url != blank -%}<a href="{{ settings.artist_website_url }}">Artist Website</a>{%- endif -%}
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+    {%- if section.blocks.size == 0 -%}
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <a href="{{ routes.all_products_collection_url }}">Shop All Prints</a>
+        <a href="{{ routes.collections_url }}/under-the-sea-all">Under The Sea</a>
+        <a href="{{ routes.collections_url }}/natural-abstracts">Natural Abstracts</a>
+        <a href="{{ routes.collections_url }}/landscapes">Landscapes</a>
+        <a href="{{ routes.collections_url }}/celebrity">Celebrity</a>
+        <a href="{{ routes.collections_url }}/maps-and-things">Maps and Things</a>
+      </div>
+      <div class="footer-col">
+        <h4>Help</h4>
+        <a href="{{ section.settings.contact_link | default: '/pages/contact' }}">Contact</a>
+        <a href="/pages/faqs">FAQs</a>
+        <a href="/pages/shipping-information">Shipping Information</a>
+        <a href="/pages/certificate-of-authenticity">Certificate of Authenticity</a>
+        <a href="/pages/contact">Request a Print</a>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <a href="{{ settings.artist_website_url | default: '#' }}">Artist Website</a>
+        <a href="{{ settings.instagram_url | default: '#' }}">Instagram</a>
+        <a href="{{ settings.facebook_url | default: '#' }}">Facebook</a>
+        <a href="mailto:{{ shop.email }}">Email</a>
+      </div>
+    {%- endif -%}
+  </div>
+  <div class="footer-email-row">
+    <div class="footer-email-left">
+      <h4>{{ section.settings.newsletter_heading }}</h4>
+      <p>{{ section.settings.newsletter_text }}</p>
+    </div>
+    {% render 'newsletter-form', id: 'FooterNewsletter', button_label: section.settings.newsletter_button %}
+  </div>
+  <div class="footer-legal">
+    <span>&copy; 2025 Will Blochinger Photography. All rights reserved.</span>
+    <div class="footer-legal-links">
+      <a href="/policies/privacy-policy">Privacy Policy</a>
+      <a href="/policies/terms-of-service">Terms of Service</a>
+      <a href="/policies/refund-policy">Refund Policy</a>
+      <a href="/policies/shipping-policy">Shipping Policy</a>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    { "type": "textarea", "id": "brand_text", "label": "Brand text", "default": "Signed, limited-edition photography prints by Will Blochinger. Each piece is made to order and created to bring powerful moments into your home or collection." },
+    { "type": "text", "id": "brand_sub", "label": "Brand subtext", "default": "Official Will Blochinger Photography Print Store" },
+    { "type": "text", "id": "newsletter_heading", "label": "Newsletter heading", "default": "Join the Collector List" },
+    { "type": "text", "id": "newsletter_text", "label": "Newsletter text", "default": "Get updates on new releases, limited-edition prints, and special offers." },
+    { "type": "text", "id": "newsletter_button", "label": "Newsletter button", "default": "Subscribe" },
+    { "type": "url", "id": "contact_link", "label": "Fallback contact link" }
+  ],
+  "blocks": [
+    {
+      "type": "link_column",
+      "name": "Link column",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Shop" },
+        { "type": "link_list", "id": "menu", "label": "Menu" }
+      ]
+    }
+  ],
+  "default": {
+    "blocks": [
+      { "type": "link_column", "settings": { "heading": "Shop" } },
+      { "type": "link_column", "settings": { "heading": "Help" } },
+      { "type": "link_column", "settings": { "heading": "Connect" } }
+    ]
+  },
+  "enabled_on": {
+    "groups": ["footer"]
+  }
+}
+{% endschema %}
