@@ -75,8 +75,16 @@
         { "value": "outline", "label": "Outline" }
       ] },
       { "type": "range", "id": "button_radius", "min": 0, "max": 24, "step": 2, "unit": "px", "label": "Button radius", "default": 0 },
-      { "type": "range", "id": "button_min_height", "min": 42, "max": 60, "step": 2, "unit": "px", "label": "Button height", "default": 46 },
-      { "type": "checkbox", "id": "enable_button_arrow", "label": "Show arrow on buttons", "default": false }
+      { "type": "range", "id": "button_min_height", "min": 42, "max": 60, "step": 2, "unit": "px", "label": "Button height", "default": 46 }
+    ]
+  },
+  {
+    "name": "Interactions",
+    "settings": [
+      { "type": "checkbox", "id": "enable_button_arrow", "label": "Show custom arrow on buttons", "default": false },
+      { "type": "checkbox", "id": "enable_custom_cursor", "label": "Show custom theme cursor", "default": false },
+      { "type": "checkbox", "id": "enable_hover_sound", "label": "Play hover sound", "default": false },
+      { "type": "checkbox", "id": "enable_click_sound", "label": "Play click sound", "default": false }
     ]
   },
   {

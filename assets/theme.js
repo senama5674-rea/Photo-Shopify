@@ -89,6 +89,78 @@
     }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
     reveals.forEach((node) => observer.observe(node));
   };
+  const initThemeInteractions = () => {
+    const settings = window.WBTheme?.interactions || {};
+    const hoverSound = settings.hoverSound || document.body.dataset.hoverSound === 'true';
+    const clickSound = settings.clickSound || document.body.dataset.clickSound === 'true';
+    const customCursor = settings.customCursor || document.body.classList.contains('custom-theme-cursor');
+    const interactiveSelector = 'a[href], button:not([disabled]), summary, label[for], select, input[type="button"], input[type="submit"], [role="button"], .button, .icon-button';
+    let audioContext = null;
+    let lastHover = 0;
+
+    const getAudioContext = () => {
+      if (!audioContext) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return null;
+        audioContext = new AudioContext();
+      }
+      if (audioContext.state === 'suspended') audioContext.resume().catch(() => {});
+      return audioContext;
+    };
+
+    const playTone = (type) => {
+      const context = getAudioContext();
+      if (!context) return;
+      const now = context.currentTime;
+      const oscillator = context.createOscillator();
+      const gain = context.createGain();
+      oscillator.type = type === 'click' ? 'triangle' : 'sine';
+      oscillator.frequency.setValueAtTime(type === 'click' ? 210 : 520, now);
+      oscillator.frequency.exponentialRampToValueAtTime(type === 'click' ? 145 : 690, now + 0.08);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(type === 'click' ? 0.045 : 0.026, now + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + (type === 'click' ? 0.12 : 0.075));
+      oscillator.connect(gain);
+      gain.connect(context.destination);
+      oscillator.start(now);
+      oscillator.stop(now + (type === 'click' ? 0.13 : 0.085));
+    };
+
+    if (hoverSound) {
+      document.addEventListener('pointerover', (event) => {
+        if (event.pointerType === 'touch') return;
+        const target = event.target.closest(interactiveSelector);
+        if (!target || target.contains(event.relatedTarget)) return;
+        const now = Date.now();
+        if (now - lastHover < 90) return;
+        lastHover = now;
+        playTone('hover');
+      });
+    }
+
+    if (clickSound) {
+      document.addEventListener('pointerdown', (event) => {
+        if (event.button && event.button !== 0) return;
+        if (event.target.closest(interactiveSelector)) playTone('click');
+      });
+    }
+
+    if (customCursor && window.matchMedia('(pointer:fine)').matches) {
+      const cursor = document.createElement('span');
+      cursor.className = 'theme-cursor';
+      cursor.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(cursor);
+
+      document.addEventListener('pointermove', (event) => {
+        cursor.style.setProperty('--cursor-x', `${event.clientX}px`);
+        cursor.style.setProperty('--cursor-y', `${event.clientY}px`);
+        cursor.classList.add('is-visible');
+      }, { passive: true });
+      document.addEventListener('pointerdown', () => cursor.classList.add('is-active'));
+      document.addEventListener('pointerup', () => cursor.classList.remove('is-active'));
+      document.addEventListener('mouseleave', () => cursor.classList.remove('is-visible'));
+    }
+  };
   const trapFocus = (container, event) => {
     if (event.key !== 'Tab') return;
     const nodes = Array.from(container.querySelectorAll(focusableSelector)).filter((node) => node.offsetParent !== null);
@@ -106,6 +178,7 @@
   const cartDrawer = () => document.querySelector('[data-cart-drawer]');
   initScrollReveal();
   initReferenceReveal();
+  initThemeInteractions();
   const openCart = () => {
     const drawer = cartDrawer();
     if (!drawer) return;

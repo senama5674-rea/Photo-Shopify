@@ -67,12 +67,17 @@
           cartUpdate: '{{ routes.cart_update_url }}',
           cartUrl: '{{ routes.cart_url }}'
         },
-        moneyFormat: {{ shop.money_format | json }}
+        moneyFormat: {{ shop.money_format | json }},
+        interactions: {
+          hoverSound: {{ settings.enable_hover_sound | json }},
+          clickSound: {{ settings.enable_click_sound | json }},
+          customCursor: {{ settings.enable_custom_cursor | json }}
+        }
       };
     </script>
     <script src="{{ 'theme.js' | asset_url }}" defer="defer"></script>
   </head>
-  <body class="template-{{ template.name | handle }} heading-style-{{ settings.heading_style }} card-density-{{ settings.product_card_density }} button-style-{{ settings.button_style }} surface-depth-{{ settings.surface_depth }} media-treatment-{{ settings.media_treatment }}{% if settings.enable_button_arrow %} buttons-with-arrow{% endif %}{% unless settings.enable_grain_overlay %} no-grain{% endunless %}" data-ajax-cart="{{ settings.ajax_cart }}" data-predictive-search="{{ settings.enable_predictive_search }}" data-scroll-reveal="{{ settings.enable_scroll_reveal }}">
+  <body class="template-{{ template.name | handle }} heading-style-{{ settings.heading_style }} card-density-{{ settings.product_card_density }} button-style-{{ settings.button_style }} surface-depth-{{ settings.surface_depth }} media-treatment-{{ settings.media_treatment }}{% if settings.enable_button_arrow %} buttons-with-arrow{% endif %}{% if settings.enable_custom_cursor %} custom-theme-cursor{% endif %}{% unless settings.enable_grain_overlay %} no-grain{% endunless %}" data-ajax-cart="{{ settings.ajax_cart }}" data-predictive-search="{{ settings.enable_predictive_search }}" data-scroll-reveal="{{ settings.enable_scroll_reveal }}" data-hover-sound="{{ settings.enable_hover_sound }}" data-click-sound="{{ settings.enable_click_sound }}">
     <a class="skip-link" href="#MainContent">{{ 'accessibility.skip_to_text' | t }}</a>
 
     {% sections 'header-group' %}
