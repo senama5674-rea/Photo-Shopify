@@ -33,7 +33,7 @@
           {%- if image != blank -%}
             {{ image | image_url: width: 700 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 20vw, 50vw', widths: '300, 500, 700', alt: block.settings.title }}
           {%- else -%}
-            <img src="{{ fallback_image }}" loading="lazy" alt="{{ block.settings.title | default: collection.title | escape }}">
+            <img src="{{ fallback_image }}" width="400" height="520" loading="lazy" alt="{{ block.settings.title | default: collection.title | escape }}">
           {%- endif -%}
           <div class="category-card-overlay"></div>
           <div class="category-card-label">

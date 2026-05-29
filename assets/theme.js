@@ -194,6 +194,13 @@
         if (openItem !== item) openItem.removeAttribute('open');
       });
     }
+    const productAccordionSummary = event.target.closest('[data-product-accordion] summary');
+    if (productAccordionSummary) {
+      const item = productAccordionSummary.closest('details');
+      productAccordionSummary.closest('[data-product-accordion]')?.querySelectorAll('details[open]').forEach((openItem) => {
+        if (openItem !== item) openItem.removeAttribute('open');
+      });
+    }
 
     const thumb = event.target.closest('[data-product-thumb]');
     if (thumb) {
@@ -290,9 +297,12 @@
         return;
       }
       idInput.value = variant.id;
-      if (priceEl) priceEl.textContent = money(variant.price);
-      const stickyVariant = document.querySelector('[data-sticky-variant]');
-      if (stickyVariant) stickyVariant.textContent = variant.title;
+      const prefix = priceEl?.dataset.pricePrefix || '';
+      const suffix = priceEl?.dataset.priceSuffix || '';
+      const formattedPrice = `${prefix}${money(variant.price)}${suffix}`;
+      if (priceEl) priceEl.textContent = formattedPrice;
+      const stickyPrice = document.querySelector('[data-sticky-price]');
+      if (stickyPrice) stickyPrice.textContent = formattedPrice;
       if (window.history && variant.id) {
         const url = new URL(window.location.href);
         url.searchParams.set('variant', variant.id);

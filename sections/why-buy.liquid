@@ -20,7 +20,7 @@
       {%- if section.settings.image != blank -%}
         {{ section.settings.image | image_url: width: 1000 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 50vw, 100vw', widths: '480, 720, 1000', alt: section.settings.heading }}
       {%- else -%}
-        <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?w=800&q=85&fit=crop" loading="lazy" alt="Fine art print displayed in a home setting">
+        <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?w=800&q=85&fit=crop" width="800" height="600" loading="lazy" alt="Fine art print displayed in a home setting">
       {%- endif -%}
     </div>
   </div>

@@ -8,7 +8,7 @@
     {%- if card_product.featured_media -%}
       {{ card_product.featured_media | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 25vw, 50vw', widths: '320, 480, 640, 900', alt: card_product.featured_media.alt | default: card_product.title }}
     {%- else -%}
-      <img src="https://images.unsplash.com/photo-1518020382113-a7e8fc38eac9?w=600&q=80&fit=crop" loading="lazy" alt="{{ card_product.title | escape }}">
+      <img src="https://images.unsplash.com/photo-1518020382113-a7e8fc38eac9?w=600&q=80&fit=crop" width="600" height="450" loading="lazy" alt="{{ card_product.title | escape }}">
     {%- endif -%}
     {%- if badge != blank -%}<span class="product-badge">{{ badge }}</span>{%- endif -%}
   </div>
@@ -16,11 +16,12 @@
     <div class="product-name">{{ short_title }}</div>
     <div class="product-price">
       {%- if card_product.price_varies -%}
-        From {{ card_product.price_min | money }}
+        From {{ card_product.price_min | money_with_currency }}
       {%- else -%}
-        {{ card_product.price | money }}
+        {{ card_product.price | money_with_currency }}
       {%- endif -%}
     </div>
     <div class="product-trust">{{ settings.default_product_trust_label }}</div>
+    <span class="view-print-btn">View Print</span>
   </div>
 </a>

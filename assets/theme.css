@@ -1362,3 +1362,602 @@ button,input,select,textarea{font-family:"Jost",sans-serif}
   .footer-email-row{padding:28px 0}
   .footer-legal-links{display:grid;gap:8px;margin-top:12px}
 }
+
+/* Reference product page parity */
+.template-product .breadcrumb{
+  padding:18px 52px;
+  letter-spacing:.08em;
+  background:var(--ink2);
+}
+.template-product .main-product{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  min-height:calc(100vh - 120px);
+  max-width:var(--product-max-width,1440px);
+  margin:0 auto;
+  background:var(--product-details-bg,var(--ink));
+}
+.template-product .main-product--media-right .product-media{order:2;border-right:0;border-left:1px solid var(--product-border-color,var(--border))}
+.template-product .main-product--media-right .product-details{order:1}
+.template-product .product-media{
+  position:relative;
+  top:auto;
+  height:calc(100vh - 72px);
+  min-height:620px;
+  overflow:hidden;
+  background:var(--product-media-bg,var(--ink3));
+  border-right:1px solid var(--product-border-color,var(--border));
+  display:flex;
+  flex-direction:column;
+}
+.template-product .main-product--sticky-media .product-media{position:sticky;top:72px}
+.template-product .product-media__main{
+  flex:1;
+  position:relative;
+  overflow:hidden;
+  cursor:zoom-in;
+}
+.template-product .product-media__main img{
+  width:100%;
+  height:100%;
+  object-fit:var(--product-media-fit,cover);
+  transition:transform .5s ease;
+}
+.template-product .product-media__main:hover img{transform:scale(1.04)}
+.template-product .img-badge{
+  position:absolute;
+  top:20px;
+  left:20px;
+  background:var(--ink);
+  border:1px solid var(--border2);
+  font-size:9px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--product-accent-color,var(--gold));
+  padding:4px 12px;
+  z-index:2;
+}
+.template-product .room-preview-button{
+  position:absolute;
+  bottom:20px;
+  left:50%;
+  transform:translateX(-50%);
+  background:rgba(10,10,9,.78);
+  border:1px solid rgba(232,228,220,.25);
+  color:var(--cream2);
+  min-height:0;
+  padding:10px 22px;
+  font-size:10px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  transition:all .2s;
+  backdrop-filter:blur(8px);
+  white-space:nowrap;
+  max-width:calc(100% - 36px);
+}
+.template-product .room-preview-button:hover{border-color:var(--product-accent-color,var(--gold));color:var(--product-accent-color,var(--gold));background:rgba(10,10,9,.82)}
+.template-product .room-preview-button svg{width:14px;height:14px}
+.template-product .product-thumbs{
+  display:flex;
+  height:88px;
+  border-top:1px solid var(--product-border-color,var(--border));
+}
+.template-product .product-thumb{
+  flex:1 1 calc(100% / var(--thumb-count,5));
+  overflow:hidden;
+  cursor:pointer;
+  border:0;
+  border-right:1px solid var(--product-border-color,var(--border));
+  position:relative;
+  padding:0;
+  background:var(--product-media-bg,var(--ink3));
+  opacity:1;
+}
+.template-product .product-thumb:last-child{border-right:0}
+.template-product .product-thumb img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  filter:brightness(.75);
+  transition:filter .2s;
+}
+.template-product .product-thumb:hover img,
+.template-product .product-thumb.is-active img{filter:brightness(1)}
+.template-product .product-thumb.is-active{box-shadow:none}
+.template-product .product-thumb.is-active::after{
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:0;
+  height:2px;
+  background:var(--product-accent-color,var(--gold));
+}
+.template-product .product-details{
+  padding:52px 56px;
+  background:var(--product-details-bg,var(--ink));
+  overflow-y:auto;
+}
+.template-product .product-collection-tag{
+  font-size:10px;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--product-accent-color,var(--gold));
+  margin-bottom:14px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.template-product .product-collection-tag::before{content:"";width:24px;height:1px;background:var(--product-accent-color,var(--gold))}
+.template-product .product-title{
+  font-family:"Cormorant Garamond",serif;
+  font-size:clamp(28px,3vw,42px);
+  font-weight:400;
+  color:var(--white);
+  line-height:1.1;
+  letter-spacing:.02em;
+  margin:0 0 8px;
+}
+.template-product .product-subtitle{
+  font-size:12px;
+  letter-spacing:.12em;
+  color:var(--cream3);
+  margin-bottom:22px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.template-product .product-subtitle i{width:3px;height:3px;background:var(--gold2);border-radius:50%;display:inline-block}
+.template-product .product-details .product-price{
+  font-family:"Cormorant Garamond",serif;
+  font-size:28px;
+  font-weight:400;
+  color:var(--product-accent-color,var(--gold));
+  letter-spacing:.04em;
+  margin-bottom:6px;
+}
+.template-product .price-note{font-size:11px;color:var(--cream3);margin-bottom:28px}
+.template-product .pd{height:1px;background:var(--product-border-color,var(--border));margin:24px 0}
+.template-product .product-summary{
+  font-size:14px;
+  color:var(--cream3);
+  line-height:1.9;
+  margin:0 0 24px;
+}
+.template-product .trust-bullets{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  margin:0 0 28px;
+  padding:20px;
+  background:var(--product-surface-bg,var(--ink2));
+  border:1px solid var(--product-border-color,var(--border));
+}
+.template-product .trust-bullet{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:12px;
+  color:var(--cream2);
+  letter-spacing:.03em;
+}
+.template-product .trust-bullet svg{width:13px;height:13px;color:var(--product-accent-color,var(--gold));flex-shrink:0}
+.template-product .variant-fieldset{border:0;margin:0 0 24px;padding:0}
+.template-product .variant-fieldset legend{
+  font-size:11px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--cream2);
+  font-weight:500;
+  margin-bottom:6px;
+}
+.template-product .selector-helper{
+  font-size:12px;
+  color:var(--cream3);
+  line-height:1.7;
+  margin:0 0 14px;
+}
+.template-product .option-values{display:flex;gap:8px;flex-wrap:wrap}
+.template-product .option-values--size{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.template-product .option-input{position:absolute;opacity:0;pointer-events:none}
+.template-product .option-label{
+  background:var(--product-surface-bg,var(--ink2));
+  border:1px solid var(--border2);
+  color:var(--cream2);
+  padding:9px 18px;
+  min-height:37px;
+  font-size:11px;
+  letter-spacing:.1em;
+  text-transform:none;
+  transition:all .2s;
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+.template-product .option-values--size .option-label{
+  padding:10px 6px;
+  min-height:38px;
+  letter-spacing:.06em;
+}
+.template-product .option-input:focus-visible+.option-label,
+.template-product .option-label:hover{border-color:var(--gold2);color:var(--cream)}
+.template-product .option-input:checked+.option-label{
+  border-color:var(--product-accent-color,var(--gold));
+  color:var(--product-accent-color,var(--gold));
+  background:var(--gold-dim);
+  box-shadow:none;
+}
+.template-product .option-label.is-popular::after{
+  content:"Popular";
+  position:absolute;
+  top:-8px;
+  left:50%;
+  transform:translateX(-50%);
+  background:var(--product-accent-color,var(--gold));
+  color:var(--ink);
+  font-size:8px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  padding:1px 7px;
+  font-weight:700;
+  white-space:nowrap;
+}
+.template-product .guide-link{
+  margin-left:10px;
+  background:transparent;
+  border:0;
+  color:var(--product-accent-color,var(--gold));
+  font-size:10px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+.template-product .quantity{display:flex;align-items:center;gap:10px;margin:0 0 18px;color:var(--cream2)}
+.template-product .quantity input{width:72px;background:var(--product-surface-bg,var(--ink2));border:1px solid var(--border2);color:var(--cream);padding:10px}
+.template-product .add-to-cart{
+  width:100%;
+  min-height:52px;
+  margin-bottom:10px;
+  padding:16px;
+  font-size:12px;
+  letter-spacing:.2em;
+}
+.template-product .add-to-cart svg{width:16px;height:16px}
+.template-product .checkout-note{
+  text-align:center;
+  font-size:11px;
+  color:var(--cream3);
+  letter-spacing:.06em;
+  margin:0 0 20px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+}
+.template-product .checkout-note svg{width:11px;height:11px;color:var(--product-accent-color,var(--gold))}
+.template-product .shopify-payment-button{margin-bottom:8px}
+.template-product .shopify-payment-button__button{
+  width:100%;
+  min-height:44px;
+  border-radius:0;
+}
+.template-product .shopify-payment-button__button--unbranded{
+  background:#5a31f4;
+  border-color:#5a31f4;
+  color:#fff;
+  font-size:13px;
+  letter-spacing:0;
+  text-transform:none;
+}
+.template-product .installment-note{
+  text-align:center;
+  font-size:12px;
+  color:var(--cream3);
+  margin-bottom:24px;
+  padding:12px 16px;
+  background:var(--product-surface-bg,var(--ink2));
+  border:1px solid var(--product-border-color,var(--border));
+}
+.template-product .installment-note p{margin:0}
+.template-product .installment-note strong,
+.template-product .installment-note b{color:var(--cream2)}
+.template-product .installment-note a{color:var(--product-accent-color,var(--gold));text-decoration:underline;text-underline-offset:3px}
+.template-product .payment-icons{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 0 24px}
+.template-product .payment-icons span{
+  background:var(--ink3);
+  border:1px solid var(--product-border-color,var(--border));
+  padding:5px 10px;
+  font-size:10px;
+  letter-spacing:.06em;
+  color:var(--cream3);
+}
+.template-product .product-app-block{margin-top:16px}
+.template-product .sticky-atc{
+  background:rgba(10,10,9,.95);
+  backdrop-filter:blur(16px);
+  border-top:1px solid var(--border2);
+  z-index:400;
+}
+.template-product .sticky-atc strong{font-family:"Cormorant Garamond",serif;font-size:16px;color:var(--white);font-weight:400}
+.template-product .sticky-atc span{font-size:13px;color:var(--gold)}
+.template-product .room-preview-dialog{
+  max-width:880px;
+  width:92%;
+  display:block;
+  background:var(--ink2);
+  border:1px solid var(--border2);
+}
+.template-product .room-preview-dialog img{width:100%;max-height:78vh;object-fit:contain;background:var(--ink)}
+.template-product .room-caption{
+  position:absolute;
+  left:18px;
+  bottom:14px;
+  margin:0;
+  background:rgba(10,10,9,.72);
+  color:var(--cream2);
+  padding:8px 12px;
+  font-size:12px;
+}
+.template-product .product-accordions{
+  max-width:var(--accordion-max-width,1440px);
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  border-top:1px solid var(--accordion-border-color,var(--border));
+}
+.template-product .product-accordions--image-left .product-accordions__image{order:1}
+.template-product .product-accordions--image-left .product-accordions__panel{order:2;border-right:0;border-left:1px solid var(--accordion-border-color,var(--border))}
+.template-product .product-accordions__panel{
+  padding:72px 56px;
+  background:var(--accordion-panel-bg,var(--ink2));
+  border-right:1px solid var(--accordion-border-color,var(--border));
+}
+.template-product .product-accordions .section-eyebrow{
+  font-size:10px;
+  letter-spacing:.24em;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:16px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.template-product .product-accordions .section-eyebrow::before{content:"";width:24px;height:1px;background:var(--gold)}
+.template-product .product-accordions .section-title{
+  font-size:clamp(22px,2.5vw,32px);
+  font-weight:400;
+  color:var(--white);
+  margin:0 0 10px;
+}
+.template-product .product-accordions .section-sub{
+  font-size:13px;
+  color:var(--cream3);
+  line-height:1.8;
+  margin:0 0 36px;
+}
+.template-product .accordion-stack--product{margin:0;max-width:none}
+.template-product .product-accordions .accordion-item{
+  border-bottom:1px solid var(--accordion-border-color,var(--border));
+}
+.template-product .product-accordions summary::-webkit-details-marker{display:none}
+.template-product .product-accordions .accordion-button{
+  width:100%;
+  background:transparent;
+  border:0;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:18px 0;
+  text-align:left;
+  color:var(--cream);
+  font-size:13px;
+  letter-spacing:.04em;
+  font-family:"Jost",sans-serif;
+  font-weight:400;
+  transition:color .2s;
+  cursor:pointer;
+}
+.template-product .product-accordions .accordion-button:hover{color:var(--gold)}
+.template-product .acc-icon{
+  width:20px;
+  height:20px;
+  flex-shrink:0;
+  border:1px solid var(--border2);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:all .3s;
+}
+.template-product .acc-icon svg{width:9px;height:9px;color:var(--gold);transition:transform .3s}
+.template-product .accordion-item[open] .acc-icon{background:var(--gold);border-color:var(--gold)}
+.template-product .accordion-item[open] .acc-icon svg{color:var(--ink);transform:rotate(45deg)}
+.template-product .acc-body{padding:0;border:0;background:transparent}
+.template-product .acc-body-inner{
+  padding:0 0 24px;
+  font-size:13px;
+  color:var(--cream3);
+  line-height:1.9;
+}
+.template-product .acc-body-inner p{margin:0 0 12px}
+.template-product .acc-body-inner ul{padding-left:18px;margin:10px 0 0}
+.template-product .product-accordions__image{
+  position:relative;
+  min-height:520px;
+  background:var(--accordion-image-bg,var(--ink3));
+  overflow:hidden;
+}
+.template-product .product-accordions__image img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.template-product .product-accordions__caption{
+  position:absolute;
+  left:24px;
+  bottom:24px;
+  background:rgba(10,10,9,.78);
+  border:1px solid rgba(201,168,76,.35);
+  color:var(--cream2);
+  font-family:"Cormorant Garamond",serif;
+  font-size:13px;
+  font-style:italic;
+  padding:8px 12px;
+}
+.template-product .related-section{
+  padding:80px 52px;
+  background:var(--related-bg,var(--ink));
+  border-top:1px solid var(--related-border,var(--border));
+}
+.template-product .related-section__inner{max-width:var(--related-max-width,1280px);margin:0 auto}
+.template-product .related-header{
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  margin-bottom:36px;
+  border-bottom:1px solid var(--related-border,var(--border));
+  padding-bottom:18px;
+  gap:28px;
+}
+.template-product .related-header .section-eyebrow{
+  font-size:10px;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--gold);
+  display:block;
+  margin-bottom:6px;
+}
+.template-product .related-header h2{
+  font-family:"Cormorant Garamond",serif;
+  font-size:clamp(22px,2.5vw,30px);
+  font-weight:400;
+  color:var(--white);
+  margin:0;
+}
+.template-product .related-header p{font-size:12px;color:var(--cream3);margin:4px 0 0}
+.template-product .related-grid{
+  display:grid;
+  grid-template-columns:repeat(var(--related-columns,4),1fr);
+  gap:16px;
+}
+.product-card .view-print-btn{
+  width:100%;
+  background:transparent;
+  border:1px solid var(--border2);
+  color:var(--cream2);
+  padding:8px;
+  font-size:10px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  transition:all .2s;
+  display:block;
+  text-align:center;
+  margin-top:12px;
+}
+.product-card:hover .view-print-btn{border-color:var(--gold);color:var(--gold);background:var(--gold-dim)}
+.template-product .product-cta{
+  padding:88px 52px;
+  background:var(--product-cta-bg,var(--ink2));
+  border-top:1px solid var(--product-cta-border,var(--border));
+}
+.template-product .product-cta-inner{
+  max-width:var(--product-cta-max-width,1280px);
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:80px;
+  align-items:center;
+}
+.template-product .product-cta-left span{
+  font-size:10px;
+  letter-spacing:.24em;
+  text-transform:uppercase;
+  color:var(--gold);
+  display:block;
+  margin-bottom:16px;
+}
+.template-product .product-cta-left h2{
+  font-family:"Cormorant Garamond",serif;
+  font-size:clamp(26px,3vw,40px);
+  font-weight:400;
+  color:var(--white);
+  margin:0 0 14px;
+  line-height:1.1;
+}
+.template-product .product-cta-left p{
+  font-size:14px;
+  color:var(--cream3);
+  line-height:1.8;
+  margin:0 0 32px;
+  max-width:440px;
+}
+.template-product .cta-btns{display:flex;gap:12px;flex-wrap:wrap}
+.template-product .product-cta-right{
+  position:relative;
+  aspect-ratio:4/3;
+  overflow:hidden;
+}
+.template-product .product-cta-right img{
+  width:100%;
+  height:100%;
+  object-fit:var(--product-cta-image-fit,cover);
+  filter:brightness(.75);
+}
+.template-product .product-cta-right::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border:10px solid var(--product-cta-bg,var(--ink2));
+  pointer-events:none;
+}
+@media (max-width:990px){
+  .template-product .breadcrumb{padding:12px 22px;overflow-x:auto;white-space:nowrap}
+  .template-product .main-product,
+  .template-product .product-accordions,
+  .template-product .product-cta-inner{grid-template-columns:1fr}
+  .template-product .main-product--media-right .product-media,
+  .template-product .main-product--media-right .product-details,
+  .template-product .product-accordions--image-left .product-accordions__image,
+  .template-product .product-accordions--image-left .product-accordions__panel{order:initial}
+  .template-product .product-media,
+  .template-product .main-product--sticky-media .product-media{
+    position:relative;
+    top:auto;
+    height:auto;
+    min-height:0;
+    border-right:0;
+    border-left:0;
+  }
+  .template-product .product-media__main{aspect-ratio:4/5;flex:none}
+  .template-product .product-thumbs{height:78px;overflow-x:auto}
+  .template-product .product-thumb{min-width:78px;flex:0 0 78px}
+  .template-product .product-details,
+  .template-product .product-accordions__panel{padding:34px 22px}
+  .template-product .product-accordions__panel{border-right:0;border-left:0}
+  .template-product .product-accordions__image{min-height:320px}
+  .template-product .related-section,
+  .template-product .product-cta{padding:64px 22px}
+  .template-product .related-header{align-items:flex-start}
+  .template-product .related-grid{grid-template-columns:repeat(2,1fr)}
+  .template-product .product-cta-inner{gap:42px}
+}
+@media (max-width:640px){
+  .template-product .product-title{font-size:34px}
+  .template-product .option-values--size{grid-template-columns:repeat(2,1fr)}
+  .template-product .related-header{display:block}
+  .template-product .related-header .view-all-link{display:inline-block;margin-top:16px}
+  .template-product .room-preview-button{position:static;transform:none;width:calc(100% - 36px);margin:14px 18px;justify-content:center}
+  .template-product .product-cta-left h2{font-size:34px}
+}
+@media (max-width:480px){
+  .template-product .related-grid{grid-template-columns:1fr}
+  .template-product .payment-icons{justify-content:flex-start}
+  .template-product .cta-btns{display:grid;grid-template-columns:1fr}
+  .template-product .cta-btns .button{width:100%}
+}
