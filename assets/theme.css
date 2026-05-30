@@ -1602,6 +1602,10 @@ button,input,select,textarea{font-family:"Jost",sans-serif}
   color:var(--cream2);
   letter-spacing:.03em;
 }
+.template-product .trust-bullets + .trust-bullets{
+  margin-top:-28px;
+  border-top:0;
+}
 .template-product .trust-bullet svg{width:13px;height:13px;color:var(--product-accent-color,var(--gold));flex-shrink:0}
 .template-product .product-fun-widgets{
   display:grid;
@@ -1765,6 +1769,7 @@ button,input,select,textarea{font-family:"Jost",sans-serif}
   border:1px solid var(--product-border-color,var(--border));
   background:var(--product-surface-bg,var(--ink2));
   padding:14px;
+  margin:0 0 10px;
 }
 .template-product .finish-card h3{
   margin:0 0 6px;
@@ -1887,6 +1892,7 @@ button,input,select,textarea{font-family:"Jost",sans-serif}
   letter-spacing:.06em;
   color:var(--cream3);
 }
+.template-product .payment-icons + .payment-icons{margin-top:-24px}
 .template-product .product-app-block{margin-top:16px}
 .template-product .sticky-atc{
   background:rgba(10,10,9,.95);

@@ -6,6 +6,15 @@
   assign size_finish = product.metafields.custom.accordion_size_finish | default: section.settings.size_finish | replace: 'Mt Arenal', 'Mt. Arenal'
   assign shipping = product.metafields.custom.accordion_shipping | default: section.settings.shipping | replace: 'Mt Arenal', 'Mt. Arenal'
   assign image = product.metafields.custom.room_preview_image | default: section.settings.image | default: product.featured_media
+  assign has_intro_block = false
+  assign has_image_block = false
+  for block in section.blocks
+    if block.type == 'intro'
+      assign has_intro_block = true
+    elsif block.type == 'image'
+      assign has_image_block = true
+    endif
+  endfor
   assign mt_arenal_about = '<p>Bring the lush Costa Rican landscape and the dramatic presence of Mt. Arenal into your home with this signed fine art print.</p>'
   if display_title contains 'Mt. Arenal'
     if about_metafield == blank
@@ -27,9 +36,20 @@
   "
 >
   <div class="product-accordions__panel reveal">
-    {%- if section.settings.eyebrow != blank -%}<span class="section-eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
-    {%- if section.settings.heading != blank -%}<h2 class="section-title">{{ section.settings.heading }}</h2>{%- endif -%}
-    {%- if section.settings.text != blank -%}<p class="section-sub">{{ section.settings.text }}</p>{%- endif -%}
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'intro' -%}
+        <div {{ block.shopify_attributes }}>
+          {%- if block.settings.show_eyebrow and section.settings.eyebrow != blank -%}<span class="section-eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
+          {%- if block.settings.show_heading and section.settings.heading != blank -%}<h2 class="section-title">{{ section.settings.heading }}</h2>{%- endif -%}
+          {%- if block.settings.show_text and section.settings.text != blank -%}<p class="section-sub">{{ section.settings.text }}</p>{%- endif -%}
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+    {%- unless has_intro_block -%}
+      {%- if section.settings.eyebrow != blank -%}<span class="section-eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
+      {%- if section.settings.heading != blank -%}<h2 class="section-title">{{ section.settings.heading }}</h2>{%- endif -%}
+      {%- if section.settings.text != blank -%}<p class="section-sub">{{ section.settings.text }}</p>{%- endif -%}
+    {%- endunless -%}
     <div class="accordion-stack accordion-stack--product" data-product-accordion>
       {%- if section.blocks.size > 0 -%}
         {%- for block in section.blocks -%}
@@ -68,12 +88,24 @@
       {%- endif -%}
     </div>
   </div>
-  <div class="product-accordions__image reveal">
-    {%- if image != blank -%}
-      {{ image | image_url: width: 1400 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 50vw, 100vw', widths: '600, 900, 1200, 1400', alt: display_title }}
+  {%- for block in section.blocks -%}
+    {%- if block.type == 'image' -%}
+      <div class="product-accordions__image reveal" {{ block.shopify_attributes }}>
+        {%- if block.settings.show_image and image != blank -%}
+          {{ image | image_url: width: 1400 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 50vw, 100vw', widths: '600, 900, 1200, 1400', alt: display_title }}
+        {%- endif -%}
+        {%- if block.settings.show_caption and section.settings.image_caption != blank -%}<span class="product-accordions__caption">{{ section.settings.image_caption }}</span>{%- endif -%}
+      </div>
     {%- endif -%}
-    {%- if section.settings.image_caption != blank -%}<span class="product-accordions__caption">{{ section.settings.image_caption }}</span>{%- endif -%}
-  </div>
+  {%- endfor -%}
+  {%- unless has_image_block -%}
+    <div class="product-accordions__image reveal">
+      {%- if image != blank -%}
+        {{ image | image_url: width: 1400 | image_tag: loading: 'lazy', sizes: '(min-width: 990px) 50vw, 100vw', widths: '600, 900, 1200, 1400', alt: display_title }}
+      {%- endif -%}
+      {%- if section.settings.image_caption != blank -%}<span class="product-accordions__caption">{{ section.settings.image_caption }}</span>{%- endif -%}
+    </div>
+  {%- endunless -%}
 </section>
 
 {% schema %}
@@ -105,6 +137,15 @@
   ],
   "blocks": [
     {
+      "type": "intro",
+      "name": "Intro text",
+      "settings": [
+        { "type": "checkbox", "id": "show_eyebrow", "label": "Show eyebrow", "default": true },
+        { "type": "checkbox", "id": "show_heading", "label": "Show heading", "default": true },
+        { "type": "checkbox", "id": "show_text", "label": "Show intro text", "default": true }
+      ]
+    },
+    {
       "type": "accordion",
       "name": "Accordion row",
       "settings": [
@@ -112,17 +153,27 @@
         { "type": "richtext", "id": "content", "label": "Content", "default": "<p>Bring the character of this signed fine art print into your home or collection.</p>" },
         { "type": "checkbox", "id": "open_by_default", "label": "Open by default", "default": false }
       ]
+    },
+    {
+      "type": "image",
+      "name": "Image",
+      "settings": [
+        { "type": "checkbox", "id": "show_image", "label": "Show image", "default": true },
+        { "type": "checkbox", "id": "show_caption", "label": "Show caption", "default": true }
+      ]
     }
   ],
   "presets": [
     {
       "name": "Product accordions",
       "blocks": [
+        { "type": "intro" },
         { "type": "accordion", "settings": { "heading": "About This Print", "content": "<p>Bring the character of this signed fine art print into your home or collection.</p>", "open_by_default": true } },
         { "type": "accordion", "settings": { "heading": "What Comes With Your Order", "content": "<p>Your order includes a signed fine art print, certificate of authenticity, and your selected size and finish.</p>" } },
         { "type": "accordion", "settings": { "heading": "Size and Finish Guide", "content": "<p>Smaller sizes work well in bedrooms, offices, hallways, or gallery walls. Larger sizes work best as statement pieces.</p>" } },
         { "type": "accordion", "settings": { "heading": "Shipping and Delivery", "content": "<p>Each print is made to order and ships to the United States and Canada.</p>" } },
-        { "type": "accordion", "settings": { "heading": "Need Help Choosing?", "content": "<p>Not sure which size, finish, or print is right for your space? Send a message before ordering.</p>" } }
+        { "type": "accordion", "settings": { "heading": "Need Help Choosing?", "content": "<p>Not sure which size, finish, or print is right for your space? Send a message before ordering.</p>" } },
+        { "type": "image" }
       ]
     }
   ]

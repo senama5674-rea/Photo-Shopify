@@ -21,6 +21,12 @@
     assign initial_price = current_variant.price
   endif
   assign media_limit = section.settings.media_limit
+  assign has_quantity_selector_block = false
+  for block in section.blocks
+    if block.type == 'quantity_selector'
+      assign has_quantity_selector_block = true
+    endif
+  endfor
 -%}
 
 {%- if section.settings.show_breadcrumbs -%}
@@ -70,222 +76,219 @@
   </div>
 
   <div class="product-details">
-    {%- if collection_label != blank -%}<div class="product-collection-tag">{{ collection_label }}</div>{%- endif -%}
-    <h1 class="product-title">{{ display_title }}</h1>
-    {%- if subtitle != blank or section.settings.product_type_label != blank -%}
-      <div class="product-subtitle">
-        {%- if section.settings.product_type_label != blank -%}<span>{{ section.settings.product_type_label }}</span>{%- endif -%}
-        {%- if section.settings.product_type_label != blank and subtitle != blank -%}<i aria-hidden="true"></i>{%- endif -%}
-        {%- if subtitle != blank -%}<span>{{ subtitle }}</span>{%- endif -%}
-      </div>
-    {%- endif -%}
-    <div class="product-price" data-product-price data-price-prefix="{{ section.settings.price_prefix | escape }}" data-price-suffix="{{ section.settings.price_suffix | escape }}">
-      {{ section.settings.price_prefix }}{{ initial_price | money }}{{ section.settings.price_suffix }}
-    </div>
-    <div class="price-note">{{ section.settings.price_note }}</div>
-    {%- if show_scarcity -%}
-      <div class="product-scarcity" data-product-scarcity data-low-stock-threshold="{{ section.settings.low_stock_threshold }}" data-low-stock-label="{{ section.settings.low_stock_label | escape }}">
-        {%- if product.metafields.custom.edition_size != blank -%}
-          <span>{{ section.settings.edition_scarcity_label }} {{ product.metafields.custom.edition_size }}</span>
-        {%- endif -%}
-        {%- if show_low_stock -%}
-          <span data-inventory-scarcity>{{ current_variant.inventory_quantity }} {{ section.settings.low_stock_label }}</span>
-        {%- endif -%}
-      </div>
-    {%- endif -%}
-
-    {%- if section.settings.show_badge_grid -%}
-      <div class="product-badge-grid">
-        {%- if product.metafields.custom.edition_size != blank -%}<div><strong>{{ product.metafields.custom.edition_size }}</strong><span>{{ section.settings.edition_label }}</span></div>{%- endif -%}
-        <div><strong>{{ section.settings.certificate_label }}</strong><span>{{ section.settings.certificate_heading }}</span></div>
-        <div><strong>{{ production_time }}</strong><span>{{ section.settings.production_heading }}</span></div>
-        <div><strong>{{ shipping_region }}</strong><span>{{ section.settings.shipping_heading }}</span></div>
-      </div>
-    {%- endif -%}
-
-    <div class="pd"></div>
-    <p class="product-summary">{{ summary }}</p>
-    {%- assign has_trust = false -%}
-    {%- for block in section.blocks -%}{%- if block.type == 'trust' -%}{%- assign has_trust = true -%}{%- endif -%}{%- endfor -%}
-    {%- if has_trust -%}
-      <div class="trust-bullets">
-        {%- for block in section.blocks -%}
-          {%- if block.type == 'trust' and block.settings.text != blank -%}
-            <div class="trust-bullet" {{ block.shopify_attributes }}>{% render 'icon', icon: 'check' %}<span>{{ block.settings.text }}</span></div>
-          {%- endif -%}
-        {%- endfor -%}
-      </div>
-    {%- endif -%}
-    {% render 'product-fun-widgets', product: product %}
-    <div class="pd"></div>
-
     {% form 'product', product %}
       <div data-product-form>
-      <input type="hidden" name="id" value="{{ current_variant.id }}">
-      <script type="application/json" data-variants-json>{{ product.variants | json }}</script>
+        <input type="hidden" name="id" value="{{ current_variant.id }}">
+        {%- unless section.settings.show_quantity_selector and has_quantity_selector_block -%}
+          <input type="hidden" name="quantity" value="1">
+        {%- endunless -%}
+        <script type="application/json" data-variants-json>{{ product.variants | json }}</script>
 
-      {%- unless product.has_only_default_variant -%}
-        {%- for option in product.options_with_values -%}
-          {%- liquid
-            assign option_handle = option.name | handle
-            assign helper_text = ''
-            for block in section.blocks
-              if block.type == 'option_helper'
-                assign helper_name = block.settings.option_name | handle
-                if helper_name == option_handle
-                  assign helper_text = block.settings.helper_text
-                endif
-              endif
-            endfor
-            if helper_text == blank and option_handle contains 'finish'
-              assign helper_text = section.settings.finish_helper
-            endif
-            if helper_text == blank and option_handle contains 'size'
-              assign helper_text = section.settings.size_helper
-            endif
-            assign show_option_guide = false
-            if section.settings.show_guide_link
-              if option_handle contains 'size'
-                assign show_option_guide = true
-              endif
-              if option_handle contains 'finish'
-                assign show_option_guide = true
-              endif
-            endif
-          -%}
-          <fieldset class="variant-fieldset variant-fieldset--{{ option_handle }}" data-option-position="{{ option.position }}" data-option-name="{{ option.name | escape }}">
-            <legend>
-              {%- liquid
-                assign option_label_prefix = section.settings.option_label_prefix
-                assign option_name_downcase = option.name | downcase
-                if option_name_downcase contains 'select '
-                  assign option_label_prefix = ''
-                elsif option_name_downcase contains 'choose '
-                  assign option_label_prefix = ''
-                endif
-              -%}
-              {%- if option_label_prefix != blank -%}{{ option_label_prefix }} {% endif -%}{{ option.name }}
-              {%- if show_option_guide -%}
-                <button class="guide-link" type="button" data-size-guide-open>{{ section.settings.guide_button_label }}</button>
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when 'title' -%}
+              <div {{ block.shopify_attributes }}>
+                {%- if block.settings.show_collection_label and collection_label != blank -%}<div class="product-collection-tag">{{ collection_label }}</div>{%- endif -%}
+                {%- if block.settings.show_title -%}<h1 class="product-title">{{ display_title }}</h1>{%- endif -%}
+                {%- if block.settings.show_subtitle -%}
+                  {%- if subtitle != blank or section.settings.product_type_label != blank -%}
+                    <div class="product-subtitle">
+                      {%- if section.settings.product_type_label != blank -%}<span>{{ section.settings.product_type_label }}</span>{%- endif -%}
+                      {%- if section.settings.product_type_label != blank and subtitle != blank -%}<i aria-hidden="true"></i>{%- endif -%}
+                      {%- if subtitle != blank -%}<span>{{ subtitle }}</span>{%- endif -%}
+                    </div>
+                  {%- endif -%}
+                {%- endif -%}
+              </div>
+            {%- when 'price' -%}
+              <div {{ block.shopify_attributes }}>
+                <div class="product-price" data-product-price data-price-prefix="{{ section.settings.price_prefix | escape }}" data-price-suffix="{{ section.settings.price_suffix | escape }}">
+                  {{ section.settings.price_prefix }}{{ initial_price | money }}{{ section.settings.price_suffix }}
+                </div>
+                {%- if block.settings.show_note and section.settings.price_note != blank -%}<div class="price-note">{{ section.settings.price_note }}</div>{%- endif -%}
+              </div>
+            {%- when 'scarcity' -%}
+              {%- if show_scarcity -%}
+                <div class="product-scarcity" data-product-scarcity data-low-stock-threshold="{{ section.settings.low_stock_threshold }}" data-low-stock-label="{{ section.settings.low_stock_label | escape }}" {{ block.shopify_attributes }}>
+                  {%- if product.metafields.custom.edition_size != blank and block.settings.show_edition -%}
+                    <span>{{ section.settings.edition_scarcity_label }} {{ product.metafields.custom.edition_size }}</span>
+                  {%- endif -%}
+                  {%- if show_low_stock and block.settings.show_low_stock -%}
+                    <span data-inventory-scarcity>{{ current_variant.inventory_quantity }} {{ section.settings.low_stock_label }}</span>
+                  {%- endif -%}
+                </div>
               {%- endif -%}
-            </legend>
-            {%- if helper_text != blank -%}<p class="selector-helper">{{ helper_text }}</p>{%- endif -%}
-            <div class="option-values{% if option_handle contains 'size' %} option-values--size{% endif %}">
-              {%- for value in option.values -%}
-                {%- liquid
-                  assign input_id = section.id | append: '-' | append: option.position | append: '-' | append: forloop.index
-                  assign checked = false
-                  if option.selected_value == value
-                    assign checked = true
-                  endif
-                  assign label_classes = 'option-label'
-                  if option_handle contains 'size' and value == section.settings.popular_size
-                    assign label_classes = label_classes | append: ' is-popular'
-                  endif
-                -%}
-                <input class="option-input" id="{{ input_id }}" type="radio" name="options[{{ option.name | escape }}]" value="{{ value | escape }}" data-option-input{% if checked %} checked{% endif %}>
-                <label class="{{ label_classes }}" for="{{ input_id }}">{{ value }}</label>
-              {%- endfor -%}
-            </div>
-          </fieldset>
+            {%- when 'badge_grid' -%}
+              {%- if section.settings.show_badge_grid -%}
+                <div class="product-badge-grid" {{ block.shopify_attributes }}>
+                  {%- if product.metafields.custom.edition_size != blank and block.settings.show_edition -%}<div><strong>{{ product.metafields.custom.edition_size }}</strong><span>{{ section.settings.edition_label }}</span></div>{%- endif -%}
+                  {%- if block.settings.show_certificate -%}<div><strong>{{ section.settings.certificate_label }}</strong><span>{{ section.settings.certificate_heading }}</span></div>{%- endif -%}
+                  {%- if block.settings.show_production -%}<div><strong>{{ production_time }}</strong><span>{{ section.settings.production_heading }}</span></div>{%- endif -%}
+                  {%- if block.settings.show_shipping -%}<div><strong>{{ shipping_region }}</strong><span>{{ section.settings.shipping_heading }}</span></div>{%- endif -%}
+                </div>
+              {%- endif -%}
+            {%- when 'divider' -%}
+              <div class="pd" {{ block.shopify_attributes }}></div>
+            {%- when 'summary' -%}
+              {%- if summary != blank -%}<p class="product-summary" {{ block.shopify_attributes }}>{{ summary }}</p>{%- endif -%}
+            {%- when 'trust' -%}
+              {%- if block.settings.text != blank -%}
+                <div class="trust-bullets" {{ block.shopify_attributes }}>
+                  <div class="trust-bullet">{% render 'icon', icon: 'check' %}<span>{{ block.settings.text }}</span></div>
+                </div>
+              {%- endif -%}
+            {%- when 'fun_widgets' -%}
+              <div {{ block.shopify_attributes }}>{% render 'product-fun-widgets', product: product %}</div>
+            {%- when 'variant_picker' -%}
+              <div {{ block.shopify_attributes }}>
+                {%- unless product.has_only_default_variant -%}
+                  {%- for option in product.options_with_values -%}
+                    {%- liquid
+                      assign option_handle = option.name | handle
+                      assign helper_text = ''
+                      for helper_block in section.blocks
+                        if helper_block.type == 'option_helper'
+                          assign helper_name = helper_block.settings.option_name | handle
+                          if helper_name == option_handle
+                            assign helper_text = helper_block.settings.helper_text
+                          endif
+                        endif
+                      endfor
+                      if helper_text == blank and option_handle contains 'finish'
+                        assign helper_text = section.settings.finish_helper
+                      endif
+                      if helper_text == blank and option_handle contains 'size'
+                        assign helper_text = section.settings.size_helper
+                      endif
+                      assign show_option_guide = false
+                      if section.settings.show_guide_link
+                        if option_handle contains 'size'
+                          assign show_option_guide = true
+                        endif
+                        if option_handle contains 'finish'
+                          assign show_option_guide = true
+                        endif
+                      endif
+                    -%}
+                    <fieldset class="variant-fieldset variant-fieldset--{{ option_handle }}" data-option-position="{{ option.position }}" data-option-name="{{ option.name | escape }}">
+                      <legend>
+                        {%- liquid
+                          assign option_label_prefix = section.settings.option_label_prefix
+                          assign option_name_downcase = option.name | downcase
+                          if option_name_downcase contains 'select '
+                            assign option_label_prefix = ''
+                          elsif option_name_downcase contains 'choose '
+                            assign option_label_prefix = ''
+                          endif
+                        -%}
+                        {%- if option_label_prefix != blank -%}{{ option_label_prefix }} {% endif -%}{{ option.name }}
+                        {%- if show_option_guide -%}
+                          <button class="guide-link" type="button" data-size-guide-open>{{ section.settings.guide_button_label }}</button>
+                        {%- endif -%}
+                      </legend>
+                      {%- if helper_text != blank -%}<p class="selector-helper">{{ helper_text }}</p>{%- endif -%}
+                      <div class="option-values{% if option_handle contains 'size' %} option-values--size{% endif %}">
+                        {%- for value in option.values -%}
+                          {%- liquid
+                            assign input_id = section.id | append: '-' | append: option.position | append: '-' | append: forloop.index
+                            assign checked = false
+                            if option.selected_value == value
+                              assign checked = true
+                            endif
+                            assign label_classes = 'option-label'
+                            if option_handle contains 'size' and value == section.settings.popular_size
+                              assign label_classes = label_classes | append: ' is-popular'
+                            endif
+                          -%}
+                          <input class="option-input" id="{{ input_id }}" type="radio" name="options[{{ option.name | escape }}]" value="{{ value | escape }}" data-option-input{% if checked %} checked{% endif %}>
+                          <label class="{{ label_classes }}" for="{{ input_id }}">{{ value }}</label>
+                        {%- endfor -%}
+                      </div>
+                    </fieldset>
+                  {%- endfor -%}
+                {%- endunless -%}
+                {%- if block.settings.show_selected_summary and section.settings.show_selected_variant_summary -%}
+                  <div class="selected-variant-summary" data-selected-summary>
+                    <span>{{ section.settings.selected_summary_label }}</span>
+                    <strong data-selected-summary-text></strong>
+                  </div>
+                {%- endif -%}
+              </div>
+            {%- when 'guide_item' -%}
+              {%- if section.settings.show_finish_cards -%}
+                <article class="finish-card" aria-label="{{ section.settings.finish_cards_label | escape }}" {{ block.shopify_attributes }}>
+                  <h3>{{ block.settings.heading }}</h3>
+                  <p>{{ block.settings.text }}</p>
+                  <dl>
+                    {%- if block.settings.best_for != blank -%}<div><dt>Best for</dt><dd>{{ block.settings.best_for }}</dd></div>{%- endif -%}
+                    {%- if block.settings.shine_level != blank -%}<div><dt>Shine</dt><dd>{{ block.settings.shine_level }}</dd></div>{%- endif -%}
+                    {%- if block.settings.ready_to_hang != blank -%}<div><dt>Display</dt><dd>{{ block.settings.ready_to_hang }}</dd></div>{%- endif -%}
+                  </dl>
+                </article>
+              {%- endif -%}
+            {%- when 'help_cta' -%}
+              {%- if section.settings.help_cta_label != blank and section.settings.help_cta_link != blank -%}
+                <a class="product-help-cta" href="{{ section.settings.help_cta_link }}" {{ block.shopify_attributes }}>
+                  {% render 'icon', icon: 'message' %}
+                  <span>{{ section.settings.help_cta_label }}</span>
+                </a>
+              {%- endif -%}
+            {%- when 'quantity_selector' -%}
+              {%- if section.settings.show_quantity_selector -%}
+                <label class="quantity" {{ block.shopify_attributes }}>
+                  <span>{{ 'products.product.quantity' | t }}</span>
+                  <input type="number" name="quantity" min="1" value="1">
+                </label>
+              {%- endif -%}
+            {%- when 'buy_buttons' -%}
+              <button class="button add-to-cart" type="submit" data-add-to-cart data-add-text="{{ 'products.product.add_to_cart' | t }}" data-sold-out-text="{{ 'products.product.sold_out' | t }}" data-unavailable-text="{{ 'products.product.unavailable' | t }}" {{ block.shopify_attributes }}>
+                {% render 'icon', icon: 'cart' %}
+                {{ 'products.product.add_to_cart' | t }}
+              </button>
+            {%- when 'checkout_notes' -%}
+              <div {{ block.shopify_attributes }}>
+                {%- if block.settings.show_checkout_note and section.settings.checkout_note != blank -%}
+                  <div class="checkout-note">{% render 'icon', icon: 'shield' %} {{ section.settings.checkout_note }}</div>
+                {%- endif -%}
+                {%- if block.settings.show_delivery_note and delivery_estimate != blank -%}
+                  <div class="delivery-note">{% render 'icon', icon: 'truck' %} {{ section.settings.delivery_note_prefix }} {{ delivery_estimate }}</div>
+                {%- endif -%}
+              </div>
+            {%- when 'review_highlight' -%}
+              <div class="product-review-highlights" aria-label="{{ section.settings.review_highlights_label | escape }}" {{ block.shopify_attributes }}>
+                <figure class="product-review-highlight">
+                  <div class="product-review-highlight__stars" aria-label="5 out of 5 stars">5/5 stars</div>
+                  <blockquote>{{ block.settings.quote }}</blockquote>
+                  {%- if block.settings.author != blank -%}<figcaption>{{ block.settings.author }}</figcaption>{%- endif -%}
+                </figure>
+              </div>
+            {%- when 'dynamic_checkout' -%}
+              {%- if section.settings.show_dynamic_checkout -%}
+                <div {{ block.shopify_attributes }}>{{ form | payment_button }}</div>
+              {%- endif -%}
+            {%- when 'payment_terms' -%}
+              {%- if section.settings.show_payment_terms -%}
+                <div class="installment-note" {{ block.shopify_attributes }}>
+                  {{ form | payment_terms }}
+                  {%- if section.settings.payment_terms_link != blank and section.settings.payment_terms_link_label != blank -%}
+                    <a href="{{ section.settings.payment_terms_link }}">{{ section.settings.payment_terms_link_label }}</a>
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+            {%- when 'payment_icon' -%}
+              {%- if block.settings.label != blank -%}<div class="payment-icons" aria-label="{{ section.settings.payment_icons_label | escape }}" {{ block.shopify_attributes }}><span>{{ block.settings.label }}</span></div>{%- endif -%}
+            {%- when 'custom_text' -%}
+              {%- if block.settings.text != blank -%}<div class="product-summary" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>{%- endif -%}
+            {%- when 'custom_liquid' -%}
+              <div {{ block.shopify_attributes }}>{{ block.settings.custom_liquid }}</div>
+            {%- when '@app' -%}
+              <div class="product-app-block" {{ block.shopify_attributes }}>
+                {% render block %}
+              </div>
+          {%- endcase -%}
         {%- endfor -%}
-      {%- endunless -%}
-
-      {%- if section.settings.show_selected_variant_summary -%}
-        <div class="selected-variant-summary" data-selected-summary>
-          <span>{{ section.settings.selected_summary_label }}</span>
-          <strong data-selected-summary-text></strong>
-        </div>
-      {%- endif -%}
-
-      {%- if section.settings.show_finish_cards -%}
-        <div class="finish-comparison" aria-label="{{ section.settings.finish_cards_label | escape }}">
-          {%- for block in section.blocks -%}
-            {%- if block.type == 'guide_item' -%}
-              <article class="finish-card" {{ block.shopify_attributes }}>
-                <h3>{{ block.settings.heading }}</h3>
-                <p>{{ block.settings.text }}</p>
-                <dl>
-                  {%- if block.settings.best_for != blank -%}<div><dt>Best for</dt><dd>{{ block.settings.best_for }}</dd></div>{%- endif -%}
-                  {%- if block.settings.shine_level != blank -%}<div><dt>Shine</dt><dd>{{ block.settings.shine_level }}</dd></div>{%- endif -%}
-                  {%- if block.settings.ready_to_hang != blank -%}<div><dt>Display</dt><dd>{{ block.settings.ready_to_hang }}</dd></div>{%- endif -%}
-                </dl>
-              </article>
-            {%- endif -%}
-          {%- endfor -%}
-        </div>
-      {%- endif -%}
-
-      {%- if section.settings.help_cta_label != blank and section.settings.help_cta_link != blank -%}
-        <a class="product-help-cta" href="{{ section.settings.help_cta_link }}">
-          {% render 'icon', icon: 'message' %}
-          <span>{{ section.settings.help_cta_label }}</span>
-        </a>
-      {%- endif -%}
-
-      {%- if section.settings.show_quantity_selector -%}
-        <label class="quantity">
-          <span>{{ 'products.product.quantity' | t }}</span>
-          <input type="number" name="quantity" min="1" value="1">
-        </label>
-      {%- else -%}
-        <input type="hidden" name="quantity" value="1">
-      {%- endif -%}
-
-      <button class="button add-to-cart" type="submit" data-add-to-cart data-add-text="{{ 'products.product.add_to_cart' | t }}" data-sold-out-text="{{ 'products.product.sold_out' | t }}" data-unavailable-text="{{ 'products.product.unavailable' | t }}">
-        {% render 'icon', icon: 'cart' %}
-        {{ 'products.product.add_to_cart' | t }}
-      </button>
-      {%- if section.settings.checkout_note != blank -%}
-        <div class="checkout-note">{% render 'icon', icon: 'shield' %} {{ section.settings.checkout_note }}</div>
-      {%- endif -%}
-      {%- if delivery_estimate != blank -%}
-        <div class="delivery-note">{% render 'icon', icon: 'truck' %} {{ section.settings.delivery_note_prefix }} {{ delivery_estimate }}</div>
-      {%- endif -%}
-      {%- assign has_reviews = false -%}
-      {%- for block in section.blocks -%}{%- if block.type == 'review_highlight' -%}{%- assign has_reviews = true -%}{%- endif -%}{%- endfor -%}
-      {%- if has_reviews -%}
-        <div class="product-review-highlights" aria-label="{{ section.settings.review_highlights_label | escape }}">
-          {%- for block in section.blocks -%}
-            {%- if block.type == 'review_highlight' -%}
-              <figure class="product-review-highlight" {{ block.shopify_attributes }}>
-                <div class="product-review-highlight__stars" aria-label="5 out of 5 stars">5/5 stars</div>
-                <blockquote>{{ block.settings.quote }}</blockquote>
-                {%- if block.settings.author != blank -%}<figcaption>{{ block.settings.author }}</figcaption>{%- endif -%}
-              </figure>
-            {%- endif -%}
-          {%- endfor -%}
-        </div>
-      {%- endif -%}
-      {%- if section.settings.show_dynamic_checkout -%}
-        {{ form | payment_button }}
-      {%- endif -%}
-      {%- if section.settings.show_payment_terms -%}
-        <div class="installment-note">
-          {{ form | payment_terms }}
-          {%- if section.settings.payment_terms_link != blank and section.settings.payment_terms_link_label != blank -%}
-            <a href="{{ section.settings.payment_terms_link }}">{{ section.settings.payment_terms_link_label }}</a>
-          {%- endif -%}
-        </div>
-      {%- endif -%}
-      {%- assign has_payment_icons = false -%}
-      {%- for block in section.blocks -%}{%- if block.type == 'payment_icon' -%}{%- assign has_payment_icons = true -%}{%- endif -%}{%- endfor -%}
-      {%- if has_payment_icons -%}
-        <div class="payment-icons" aria-label="{{ section.settings.payment_icons_label | escape }}">
-          {%- for block in section.blocks -%}
-            {%- if block.type == 'payment_icon' and block.settings.label != blank -%}<span {{ block.shopify_attributes }}>{{ block.settings.label }}</span>{%- endif -%}
-          {%- endfor -%}
-        </div>
-      {%- endif -%}
       </div>
     {% endform %}
-    {%- for block in section.blocks -%}
-      {%- if block.type == '@app' -%}
-        <div class="product-app-block" {{ block.shopify_attributes }}>
-          {% render block %}
-        </div>
-      {%- endif -%}
-    {%- endfor -%}
   </div>
 </section>
 
@@ -437,7 +440,62 @@
     { "type": "textarea", "id": "room_scale_text", "label": "Room scale text", "default": "Use your selected size or compare common formats against a sofa-width wall." }
   ],
   "blocks": [
+    {
+      "type": "title",
+      "name": "Product title",
+      "settings": [
+        { "type": "checkbox", "id": "show_collection_label", "label": "Show collection label", "default": true },
+        { "type": "checkbox", "id": "show_title", "label": "Show title", "default": true },
+        { "type": "checkbox", "id": "show_subtitle", "label": "Show subtitle", "default": true }
+      ]
+    },
+    {
+      "type": "price",
+      "name": "Price",
+      "settings": [
+        { "type": "checkbox", "id": "show_note", "label": "Show price note", "default": true }
+      ]
+    },
+    {
+      "type": "scarcity",
+      "name": "Scarcity labels",
+      "settings": [
+        { "type": "checkbox", "id": "show_edition", "label": "Show edition label", "default": true },
+        { "type": "checkbox", "id": "show_low_stock", "label": "Show low stock label", "default": true }
+      ]
+    },
+    {
+      "type": "badge_grid",
+      "name": "Stats grid",
+      "settings": [
+        { "type": "checkbox", "id": "show_edition", "label": "Show edition stat", "default": true },
+        { "type": "checkbox", "id": "show_certificate", "label": "Show certificate stat", "default": true },
+        { "type": "checkbox", "id": "show_production", "label": "Show production stat", "default": true },
+        { "type": "checkbox", "id": "show_shipping", "label": "Show shipping stat", "default": true }
+      ]
+    },
+    { "type": "divider", "name": "Divider" },
+    { "type": "summary", "name": "Product summary" },
     { "type": "trust", "name": "Trust bullet", "settings": [{ "type": "text", "id": "text", "label": "Text", "default": "Signed limited-edition print" }] },
+    { "type": "fun_widgets", "name": "Live product widgets" },
+    {
+      "type": "variant_picker",
+      "name": "Variant picker",
+      "settings": [
+        { "type": "checkbox", "id": "show_selected_summary", "label": "Show selected variant summary", "default": true }
+      ]
+    },
+    { "type": "help_cta", "name": "Help CTA" },
+    { "type": "quantity_selector", "name": "Quantity selector" },
+    { "type": "buy_buttons", "name": "Buy button" },
+    {
+      "type": "checkout_notes",
+      "name": "Checkout notes",
+      "settings": [
+        { "type": "checkbox", "id": "show_checkout_note", "label": "Show checkout note", "default": true },
+        { "type": "checkbox", "id": "show_delivery_note", "label": "Show delivery note", "default": true }
+      ]
+    },
     {
       "type": "review_highlight",
       "name": "Review highlight",
@@ -461,9 +519,11 @@
         { "type": "text", "id": "label", "label": "Label", "default": "Visa" }
       ]
     },
+    { "type": "dynamic_checkout", "name": "Dynamic checkout button" },
+    { "type": "payment_terms", "name": "Payment terms" },
     {
       "type": "guide_item",
-      "name": "Guide item",
+      "name": "Finish guide card",
       "settings": [
         { "type": "text", "id": "heading", "label": "Heading", "default": "Metal" },
         { "type": "textarea", "id": "text", "label": "Text", "default": "Bold, modern look with rich color and strong detail." },
@@ -473,26 +533,55 @@
         { "type": "text", "id": "room_suggestion", "label": "Room suggestion", "default": "Living rooms, offices, and entryways" }
       ]
     },
+    {
+      "type": "custom_text",
+      "name": "Custom text",
+      "settings": [
+        { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Add custom product content here.</p>" }
+      ]
+    },
+    {
+      "type": "custom_liquid",
+      "name": "Custom Liquid",
+      "settings": [
+        { "type": "liquid", "id": "custom_liquid", "label": "Custom Liquid" }
+      ]
+    },
     { "type": "@app" }
   ],
   "default": {
     "blocks": [
+      { "type": "title" },
+      { "type": "price" },
+      { "type": "scarcity" },
+      { "type": "badge_grid" },
+      { "type": "divider" },
+      { "type": "summary" },
       { "type": "trust", "settings": { "text": "Signed limited-edition print" } },
       { "type": "trust", "settings": { "text": "Certificate of authenticity included" } },
       { "type": "trust", "settings": { "text": "Made to order" } },
       { "type": "trust", "settings": { "text": "Ships to U.S. & Canada" } },
+      { "type": "fun_widgets" },
+      { "type": "divider" },
+      { "type": "variant_picker" },
+      { "type": "guide_item", "settings": { "heading": "Metal", "text": "Bold, modern look with rich color and strong detail.", "best_for": "Modern statement walls", "shine_level": "Medium gloss", "ready_to_hang": "Ready to hang", "room_suggestion": "Living rooms and offices" } },
+      { "type": "guide_item", "settings": { "heading": "Acrylic", "text": "Polished look with extra depth and shine.", "best_for": "High-impact color", "shine_level": "High gloss", "ready_to_hang": "Ready to hang", "room_suggestion": "Feature walls and bright rooms" } },
+      { "type": "guide_item", "settings": { "heading": "Gallery Wrap", "text": "Ready-to-hang canvas-style presentation.", "best_for": "Warm gallery feel", "shine_level": "Low sheen", "ready_to_hang": "Ready to hang", "room_suggestion": "Bedrooms, halls, and relaxed spaces" } },
+      { "type": "guide_item", "settings": { "heading": "Luster Paper", "text": "Classic fine art print feel with a softer finish.", "best_for": "Traditional framing", "shine_level": "Soft luster", "ready_to_hang": "Frame required", "room_suggestion": "Gallery walls and custom frames" } },
+      { "type": "help_cta" },
+      { "type": "quantity_selector" },
+      { "type": "buy_buttons" },
+      { "type": "checkout_notes" },
       { "type": "review_highlight", "settings": { "quote": "The print has real presence and the finish guidance made ordering easy.", "author": "Verified collector" } },
       { "type": "review_highlight", "settings": { "quote": "Beautiful quality, carefully packed, and worth the wait.", "author": "Verified collector" } },
+      { "type": "dynamic_checkout" },
+      { "type": "payment_terms" },
       { "type": "payment_icon", "settings": { "label": "Visa" } },
       { "type": "payment_icon", "settings": { "label": "Mastercard" } },
       { "type": "payment_icon", "settings": { "label": "Amex" } },
       { "type": "payment_icon", "settings": { "label": "PayPal" } },
       { "type": "payment_icon", "settings": { "label": "G Pay" } },
-      { "type": "payment_icon", "settings": { "label": "Venmo" } },
-      { "type": "guide_item", "settings": { "heading": "Metal", "text": "Bold, modern look with rich color and strong detail.", "best_for": "Modern statement walls", "shine_level": "Medium gloss", "ready_to_hang": "Ready to hang", "room_suggestion": "Living rooms and offices" } },
-      { "type": "guide_item", "settings": { "heading": "Acrylic", "text": "Polished look with extra depth and shine.", "best_for": "High-impact color", "shine_level": "High gloss", "ready_to_hang": "Ready to hang", "room_suggestion": "Feature walls and bright rooms" } },
-      { "type": "guide_item", "settings": { "heading": "Gallery Wrap", "text": "Ready-to-hang canvas-style presentation.", "best_for": "Warm gallery feel", "shine_level": "Low sheen", "ready_to_hang": "Ready to hang", "room_suggestion": "Bedrooms, halls, and relaxed spaces" } },
-      { "type": "guide_item", "settings": { "heading": "Luster Paper", "text": "Classic fine art print feel with a softer finish.", "best_for": "Traditional framing", "shine_level": "Soft luster", "ready_to_hang": "Frame required", "room_suggestion": "Gallery walls and custom frames" } }
+      { "type": "payment_icon", "settings": { "label": "Venmo" } }
     ]
   }
 }

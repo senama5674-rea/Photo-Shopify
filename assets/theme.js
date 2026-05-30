@@ -469,10 +469,15 @@
 
     function updateVariant() {
       const options = selectedOptions();
-      const variant = variants.find((item) => item.options.every((value, index) => value === options[index]));
+      const hasOptionGroups = container.querySelector('[data-option-position]');
+      const variant = hasOptionGroups
+        ? variants.find((item) => item.options.every((value, index) => value === options[index]))
+        : variants.find((item) => String(item.id) === String(idInput.value)) || variants[0];
       if (!variant) {
-        addButton.disabled = true;
-        addButton.textContent = addButton.dataset.unavailableText;
+        if (addButton) {
+          addButton.disabled = true;
+          addButton.textContent = addButton.dataset.unavailableText;
+        }
         return;
       }
       idInput.value = variant.id;
@@ -491,8 +496,10 @@
         url.searchParams.set('variant', variant.id);
         window.history.replaceState({}, '', url.toString());
       }
-      addButton.disabled = !variant.available;
-      addButton.textContent = variant.available ? addButton.dataset.addText : addButton.dataset.soldOutText;
+      if (addButton) {
+        addButton.disabled = !variant.available;
+        addButton.textContent = variant.available ? addButton.dataset.addText : addButton.dataset.soldOutText;
+      }
       const threshold = Number(scarcityWrap?.dataset.lowStockThreshold || 0);
       if (inventoryScarcity && threshold > 0) {
         const quantity = Number(variant.inventory_quantity || 0);
@@ -513,7 +520,7 @@
     form.addEventListener('submit', async (event) => {
       if (!document.body.dataset.ajaxCart || document.body.dataset.ajaxCart === 'false') return;
       event.preventDefault();
-      addButton.disabled = true;
+      if (addButton) addButton.disabled = true;
       try {
         const response = await fetch(window.WBTheme.routes.cartAdd + '.js', {
           method: 'POST',
