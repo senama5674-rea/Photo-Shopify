@@ -7,6 +7,15 @@
   assign room_image = product.metafields.custom.room_preview_image | default: section.settings.room_preview_image | default: product.featured_media
   assign production_time = product.metafields.custom.production_time | default: section.settings.production_time
   assign shipping_region = product.metafields.custom.shipping_region | default: section.settings.shipping_region
+  assign delivery_estimate = product.metafields.custom.delivery_estimate | default: section.settings.delivery_estimate
+  assign show_low_stock = false
+  if current_variant.inventory_quantity > 0 and current_variant.inventory_quantity <= section.settings.low_stock_threshold
+    assign show_low_stock = true
+  endif
+  assign show_scarcity = false
+  if product.metafields.custom.edition_size != blank or show_low_stock
+    assign show_scarcity = true
+  endif
   assign initial_price = product.price_min
   if section.settings.use_selected_variant_price
     assign initial_price = current_variant.price
@@ -74,6 +83,16 @@
       {{ section.settings.price_prefix }}{{ initial_price | money }}{{ section.settings.price_suffix }}
     </div>
     <div class="price-note">{{ section.settings.price_note }}</div>
+    {%- if show_scarcity -%}
+      <div class="product-scarcity" data-product-scarcity data-low-stock-threshold="{{ section.settings.low_stock_threshold }}" data-low-stock-label="{{ section.settings.low_stock_label | escape }}">
+        {%- if product.metafields.custom.edition_size != blank -%}
+          <span>{{ section.settings.edition_scarcity_label }} {{ product.metafields.custom.edition_size }}</span>
+        {%- endif -%}
+        {%- if show_low_stock -%}
+          <span data-inventory-scarcity>{{ current_variant.inventory_quantity }} {{ section.settings.low_stock_label }}</span>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
 
     {%- if section.settings.show_badge_grid -%}
       <div class="product-badge-grid">
@@ -172,6 +191,38 @@
         {%- endfor -%}
       {%- endunless -%}
 
+      {%- if section.settings.show_selected_variant_summary -%}
+        <div class="selected-variant-summary" data-selected-summary>
+          <span>{{ section.settings.selected_summary_label }}</span>
+          <strong data-selected-summary-text></strong>
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.show_finish_cards -%}
+        <div class="finish-comparison" aria-label="{{ section.settings.finish_cards_label | escape }}">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'guide_item' -%}
+              <article class="finish-card" {{ block.shopify_attributes }}>
+                <h3>{{ block.settings.heading }}</h3>
+                <p>{{ block.settings.text }}</p>
+                <dl>
+                  {%- if block.settings.best_for != blank -%}<div><dt>Best for</dt><dd>{{ block.settings.best_for }}</dd></div>{%- endif -%}
+                  {%- if block.settings.shine_level != blank -%}<div><dt>Shine</dt><dd>{{ block.settings.shine_level }}</dd></div>{%- endif -%}
+                  {%- if block.settings.ready_to_hang != blank -%}<div><dt>Display</dt><dd>{{ block.settings.ready_to_hang }}</dd></div>{%- endif -%}
+                </dl>
+              </article>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.help_cta_label != blank and section.settings.help_cta_link != blank -%}
+        <a class="product-help-cta" href="{{ section.settings.help_cta_link }}">
+          {% render 'icon', icon: 'message' %}
+          <span>{{ section.settings.help_cta_label }}</span>
+        </a>
+      {%- endif -%}
+
       {%- if section.settings.show_quantity_selector -%}
         <label class="quantity">
           <span>{{ 'products.product.quantity' | t }}</span>
@@ -187,6 +238,24 @@
       </button>
       {%- if section.settings.checkout_note != blank -%}
         <div class="checkout-note">{% render 'icon', icon: 'shield' %} {{ section.settings.checkout_note }}</div>
+      {%- endif -%}
+      {%- if delivery_estimate != blank -%}
+        <div class="delivery-note">{% render 'icon', icon: 'truck' %} {{ section.settings.delivery_note_prefix }} {{ delivery_estimate }}</div>
+      {%- endif -%}
+      {%- assign has_reviews = false -%}
+      {%- for block in section.blocks -%}{%- if block.type == 'review_highlight' -%}{%- assign has_reviews = true -%}{%- endif -%}{%- endfor -%}
+      {%- if has_reviews -%}
+        <div class="product-review-highlights" aria-label="{{ section.settings.review_highlights_label | escape }}">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'review_highlight' -%}
+              <figure class="product-review-highlight" {{ block.shopify_attributes }}>
+                <div class="product-review-highlight__stars" aria-label="5 out of 5 stars">5/5 stars</div>
+                <blockquote>{{ block.settings.quote }}</blockquote>
+                {%- if block.settings.author != blank -%}<figcaption>{{ block.settings.author }}</figcaption>{%- endif -%}
+              </figure>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
       {%- endif -%}
       {%- if section.settings.show_dynamic_checkout -%}
         {{ form | payment_button }}
@@ -233,9 +302,26 @@
 <div class="popup" data-room-modal aria-hidden="true">
   <div class="popup__dialog room-preview-dialog" role="dialog" aria-modal="true" aria-label="{{ section.settings.room_button_label }}">
     <button class="popup__close" type="button" data-room-close aria-label="Close">&times;</button>
-    {%- if room_image != blank -%}
-      {{ room_image | image_url: width: 1600 | image_tag: loading: 'lazy', sizes: '90vw', widths: '700, 1100, 1600', alt: display_title }}
-    {%- endif -%}
+    <div class="room-scale-preview" data-room-scale-preview>
+      <div class="room-scale-preview__wall">
+        <div class="room-scale-preview__art" data-room-scale-art>
+          {%- if product.featured_media -%}
+            {{ product.featured_media | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(min-width: 768px) 34vw, 70vw', widths: '360, 600, 900', alt: display_title }}
+          {%- endif -%}
+        </div>
+        <div class="room-scale-preview__sofa" aria-hidden="true"></div>
+      </div>
+      {%- if room_image != blank -%}
+        <div class="room-scale-preview__reference">
+          {{ room_image | image_url: width: 1600 | image_tag: loading: 'lazy', sizes: '(min-width: 768px) 34vw, 88vw', widths: '700, 1100, 1600', alt: display_title }}
+        </div>
+      {%- endif -%}
+      <div class="room-scale-preview__controls">
+        <h3>{{ section.settings.room_scale_heading }}</h3>
+        <p>{{ section.settings.room_scale_text }}</p>
+        <div class="room-size-options" data-room-size-options></div>
+      </div>
+    </div>
     {%- if section.settings.room_caption != blank -%}<p class="room-caption">{{ section.settings.room_caption }}</p>{%- endif -%}
   </div>
 </div>
@@ -249,7 +335,16 @@
         <div class="guide-grid">
           {%- for block in section.blocks -%}
             {%- if block.type == 'guide_item' -%}
-              <div {{ block.shopify_attributes }}><h3>{{ block.settings.heading }}</h3><p>{{ block.settings.text }}</p></div>
+              <div class="guide-card" {{ block.shopify_attributes }}>
+                <h3>{{ block.settings.heading }}</h3>
+                <p>{{ block.settings.text }}</p>
+                <dl>
+                  {%- if block.settings.best_for != blank -%}<div><dt>Best for</dt><dd>{{ block.settings.best_for }}</dd></div>{%- endif -%}
+                  {%- if block.settings.shine_level != blank -%}<div><dt>Shine</dt><dd>{{ block.settings.shine_level }}</dd></div>{%- endif -%}
+                  {%- if block.settings.ready_to_hang != blank -%}<div><dt>Display</dt><dd>{{ block.settings.ready_to_hang }}</dd></div>{%- endif -%}
+                  {%- if block.settings.room_suggestion != blank -%}<div><dt>Rooms</dt><dd>{{ block.settings.room_suggestion }}</dd></div>{%- endif -%}
+                </dl>
+              </div>
             {%- endif -%}
           {%- endfor -%}
         </div>
@@ -297,6 +392,9 @@
     { "type": "text", "id": "price_prefix", "label": "Price prefix", "default": "From " },
     { "type": "text", "id": "price_suffix", "label": "Price suffix", "default": " USD" },
     { "type": "text", "id": "price_note", "label": "Price note", "default": "Price varies by size and finish selection" },
+    { "type": "text", "id": "edition_scarcity_label", "label": "Edition scarcity label", "default": "Limited edition of" },
+    { "type": "text", "id": "low_stock_label", "label": "Low stock label", "default": "left in this option" },
+    { "type": "range", "id": "low_stock_threshold", "label": "Low stock threshold", "min": 1, "max": 20, "step": 1, "default": 4 },
     { "type": "checkbox", "id": "show_badge_grid", "label": "Show stats grid", "default": false },
     { "type": "text", "id": "edition_label", "label": "Edition stat label", "default": "Edition size" },
     { "type": "text", "id": "certificate_heading", "label": "Certificate stat label", "default": "Certificate" },
@@ -311,10 +409,19 @@
     { "type": "textarea", "id": "finish_helper", "label": "Finish helper", "default": "Choose the finish that best fits your space. Acrylic and metal give a bold, modern look. Luster paper gives a softer, classic print feel." },
     { "type": "textarea", "id": "size_helper", "label": "Size helper", "default": "Choose the size that fits your wall. Larger sizes work best as statement pieces." },
     { "type": "text", "id": "popular_size", "label": "Popular size value", "default": "30 x 40" },
+    { "type": "checkbox", "id": "show_selected_variant_summary", "label": "Show selected variant summary", "default": true },
+    { "type": "text", "id": "selected_summary_label", "label": "Selected summary label", "default": "You selected" },
+    { "type": "checkbox", "id": "show_finish_cards", "label": "Show finish comparison cards", "default": true },
+    { "type": "text", "id": "finish_cards_label", "label": "Finish cards accessibility label", "default": "Finish comparison" },
+    { "type": "text", "id": "help_cta_label", "label": "Help CTA label", "default": "Need help choosing? Contact us" },
+    { "type": "url", "id": "help_cta_link", "label": "Help CTA link" },
     { "type": "checkbox", "id": "show_quantity_selector", "label": "Show quantity selector", "default": false },
 
     { "type": "header", "content": "Checkout" },
     { "type": "text", "id": "checkout_note", "label": "Checkout note", "default": "Secure checkout - Multiple payment options available" },
+    { "type": "text", "id": "delivery_estimate", "label": "Delivery estimate", "default": "Estimated delivery: 4 to 6 weeks" },
+    { "type": "text", "id": "delivery_note_prefix", "label": "Delivery note prefix", "default": "Made to order." },
+    { "type": "text", "id": "review_highlights_label", "label": "Review highlights accessibility label", "default": "Collector review highlights" },
     { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Show dynamic checkout button", "default": true },
     { "type": "checkbox", "id": "show_payment_terms", "label": "Show payment terms", "default": true },
     { "type": "url", "id": "payment_terms_link", "label": "Payment terms link" },
@@ -325,10 +432,20 @@
     { "type": "header", "content": "Guide modal" },
     { "type": "checkbox", "id": "show_guide_link", "label": "Show size and finish guide link", "default": false },
     { "type": "text", "id": "guide_button_label", "label": "Guide button label", "default": "Size & finish guide" },
-    { "type": "text", "id": "guide_heading", "label": "Guide heading", "default": "Size & Finish Guide" }
+    { "type": "text", "id": "guide_heading", "label": "Guide heading", "default": "Size & Finish Guide" },
+    { "type": "text", "id": "room_scale_heading", "label": "Room scale heading", "default": "Compare Print Sizes" },
+    { "type": "textarea", "id": "room_scale_text", "label": "Room scale text", "default": "Use your selected size or compare common formats against a sofa-width wall." }
   ],
   "blocks": [
     { "type": "trust", "name": "Trust bullet", "settings": [{ "type": "text", "id": "text", "label": "Text", "default": "Signed limited-edition print" }] },
+    {
+      "type": "review_highlight",
+      "name": "Review highlight",
+      "settings": [
+        { "type": "textarea", "id": "quote", "label": "Quote", "default": "The print looks even better in person and arrived beautifully protected." },
+        { "type": "text", "id": "author", "label": "Author", "default": "Verified collector" }
+      ]
+    },
     {
       "type": "option_helper",
       "name": "Option helper",
@@ -349,7 +466,11 @@
       "name": "Guide item",
       "settings": [
         { "type": "text", "id": "heading", "label": "Heading", "default": "Metal" },
-        { "type": "textarea", "id": "text", "label": "Text", "default": "Bold, modern look with rich color and strong detail." }
+        { "type": "textarea", "id": "text", "label": "Text", "default": "Bold, modern look with rich color and strong detail." },
+        { "type": "text", "id": "best_for", "label": "Best for", "default": "Statement walls" },
+        { "type": "text", "id": "shine_level", "label": "Shine level", "default": "Medium gloss" },
+        { "type": "text", "id": "ready_to_hang", "label": "Display detail", "default": "Ready to hang" },
+        { "type": "text", "id": "room_suggestion", "label": "Room suggestion", "default": "Living rooms, offices, and entryways" }
       ]
     },
     { "type": "@app" }
@@ -360,16 +481,18 @@
       { "type": "trust", "settings": { "text": "Certificate of authenticity included" } },
       { "type": "trust", "settings": { "text": "Made to order" } },
       { "type": "trust", "settings": { "text": "Ships to U.S. & Canada" } },
+      { "type": "review_highlight", "settings": { "quote": "The print has real presence and the finish guidance made ordering easy.", "author": "Verified collector" } },
+      { "type": "review_highlight", "settings": { "quote": "Beautiful quality, carefully packed, and worth the wait.", "author": "Verified collector" } },
       { "type": "payment_icon", "settings": { "label": "Visa" } },
       { "type": "payment_icon", "settings": { "label": "Mastercard" } },
       { "type": "payment_icon", "settings": { "label": "Amex" } },
       { "type": "payment_icon", "settings": { "label": "PayPal" } },
       { "type": "payment_icon", "settings": { "label": "G Pay" } },
       { "type": "payment_icon", "settings": { "label": "Venmo" } },
-      { "type": "guide_item", "settings": { "heading": "Metal", "text": "Bold, modern look with rich color and strong detail." } },
-      { "type": "guide_item", "settings": { "heading": "Acrylic", "text": "Polished look with extra depth and shine." } },
-      { "type": "guide_item", "settings": { "heading": "Gallery Wrap", "text": "Ready-to-hang canvas-style presentation." } },
-      { "type": "guide_item", "settings": { "heading": "Luster Paper", "text": "Classic fine art print feel with a softer finish." } }
+      { "type": "guide_item", "settings": { "heading": "Metal", "text": "Bold, modern look with rich color and strong detail.", "best_for": "Modern statement walls", "shine_level": "Medium gloss", "ready_to_hang": "Ready to hang", "room_suggestion": "Living rooms and offices" } },
+      { "type": "guide_item", "settings": { "heading": "Acrylic", "text": "Polished look with extra depth and shine.", "best_for": "High-impact color", "shine_level": "High gloss", "ready_to_hang": "Ready to hang", "room_suggestion": "Feature walls and bright rooms" } },
+      { "type": "guide_item", "settings": { "heading": "Gallery Wrap", "text": "Ready-to-hang canvas-style presentation.", "best_for": "Warm gallery feel", "shine_level": "Low sheen", "ready_to_hang": "Ready to hang", "room_suggestion": "Bedrooms, halls, and relaxed spaces" } },
+      { "type": "guide_item", "settings": { "heading": "Luster Paper", "text": "Classic fine art print feel with a softer finish.", "best_for": "Traditional framing", "shine_level": "Soft luster", "ready_to_hang": "Frame required", "room_suggestion": "Gallery walls and custom frames" } }
     ]
   }
 }

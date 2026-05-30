@@ -13,8 +13,10 @@
       {% render 'cart-drawer-items' %}
     </div>
 
-    {%- if section.settings.upsell_product != blank or section.settings.help_link != blank -%}
-      <div class="cart-drawer__upsells">
+    {%- assign first_cart_product = cart.items.first.product -%}
+    {%- assign pair_collection = first_cart_product.collections.first -%}
+    <div class="cart-drawer__upsells{% unless section.settings.upsell_product != blank or pair_collection != blank or section.settings.help_link != blank %} is-empty{% endunless %}" data-cart-drawer-upsells>
+      {%- if section.settings.upsell_product != blank or pair_collection != blank or section.settings.help_link != blank -%}
         {%- if section.settings.upsell_product != blank -%}
           {%- assign upsell = section.settings.upsell_product -%}
           <div class="cart-upsell">
@@ -28,14 +30,36 @@
             {%- endif -%}
           </div>
         {%- endif -%}
+        {%- if pair_collection != blank -%}
+          <div class="cart-pairs">
+            <p class="cart-upsell__eyebrow">{{ section.settings.pairs_eyebrow }}</p>
+            <h3>{{ section.settings.pairs_heading }}</h3>
+            <div class="cart-pairs__grid">
+              {%- assign pairs_shown = 0 -%}
+              {%- for paired_product in pair_collection.products -%}
+                {%- unless paired_product.id == first_cart_product.id -%}
+                  <a class="cart-pair" href="{{ paired_product.url }}">
+                    {%- if paired_product.featured_image -%}
+                      {{ paired_product.featured_image | image_url: width: 160 | image_tag: loading: 'lazy', widths: '90, 120, 160', alt: paired_product.title }}
+                    {%- endif -%}
+                    <span>{{ paired_product.title | replace: 'Mt Arenal', 'Mt. Arenal' }}</span>
+                    <small>{{ paired_product.price | money }}</small>
+                  </a>
+                  {%- assign pairs_shown = pairs_shown | plus: 1 -%}
+                  {%- if pairs_shown >= 2 -%}{% break %}{%- endif -%}
+                {%- endunless -%}
+              {%- endfor -%}
+            </div>
+          </div>
+        {%- endif -%}
         {%- if section.settings.help_link != blank -%}
           <a class="cart-help" href="{{ section.settings.help_link }}">
             <span>{{ section.settings.help_heading }}</span>
             <small>{{ section.settings.help_text }}</small>
           </a>
         {%- endif -%}
-      </div>
-    {%- endif -%}
+      {%- endif -%}
+    </div>
   </div>
 </aside>
 
@@ -47,6 +71,8 @@
     { "type": "text", "id": "heading", "label": "Heading", "default": "Your Print Selection" },
     { "type": "product", "id": "upsell_product", "label": "Manual upsell product" },
     { "type": "text", "id": "upsell_eyebrow", "label": "Upsell label", "default": "Collector Favorite" },
+    { "type": "text", "id": "pairs_eyebrow", "label": "Pairs eyebrow", "default": "Complete the wall" },
+    { "type": "text", "id": "pairs_heading", "label": "Pairs heading", "default": "Pairs Well With This Print" },
     { "type": "text", "id": "help_heading", "label": "Help heading", "default": "Need help choosing?" },
     { "type": "text", "id": "help_text", "label": "Help text", "default": "Ask about the right print, size, or finish." },
     { "type": "url", "id": "help_link", "label": "Help link" }

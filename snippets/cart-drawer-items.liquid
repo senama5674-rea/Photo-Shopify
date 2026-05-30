@@ -34,11 +34,18 @@
       {%- if settings.cart_progress_text != blank -%}
         <div class="cart-progress">
           {%- assign progress_goal_cents = settings.cart_progress_goal | times: 100 -%}
-          <div class="cart-progress__bar"><span style="width:{% if progress_goal_cents > 0 %}{{ cart.total_price | times: 100 | divided_by: progress_goal_cents | at_most: 100 }}{% else %}100{% endif %}%"></span></div>
+          {%- if progress_goal_cents > 0 -%}
+            <div class="cart-progress__bar"><span style="width:{{ cart.total_price | times: 100 | divided_by: progress_goal_cents | at_most: 100 }}%"></span></div>
+          {%- endif -%}
           <p>{{ settings.cart_progress_text }}</p>
         </div>
       {%- endif -%}
-      <div class="cart-trust">{{ settings.cart_trust_copy | replace: 'secure checkout', 'insured shipping' | replace: 'Secure checkout', 'Insured shipping' }}</div>
+      <div class="cart-confidence" aria-label="Order confidence">
+        <div>{% render 'icon', icon: 'certificate' %}<span>{{ settings.cart_confidence_certificate }}</span></div>
+        <div>{% render 'icon', icon: 'shield' %}<span>{{ settings.cart_confidence_checkout }}</span></div>
+        <div>{% render 'icon', icon: 'truck' %}<span>{{ settings.cart_confidence_shipping }}</span></div>
+        <div>{% render 'icon', icon: 'check' %}<span>{{ settings.cart_confidence_support }}</span></div>
+      </div>
       <label class="cart-note">
         <span>{{ 'cart.general.note' | t }}</span>
         <textarea name="note" data-cart-note>{{ cart.note }}</textarea>
@@ -47,8 +54,13 @@
         <span>{{ 'cart.general.subtotal' | t }}</span>
         <strong>{{ cart.total_price | money }}</strong>
       </div>
+      <div class="cart-next-steps">
+        <span>{{ settings.cart_next_steps_label }}</span>
+        <a href="{{ cart.items.first.url }}">{{ settings.cart_review_selection_label }}</a>
+      </div>
       <button class="button cart-drawer__checkout" type="submit" name="checkout">{{ 'cart.general.checkout' | t }}</button>
       <a class="button secondary cart-drawer__view-cart" href="{{ routes.cart_url }}">{{ 'cart.general.view_cart' | t }}</a>
+      <a class="cart-continue-shopping" href="{{ routes.all_products_collection_url }}">{{ 'cart.general.continue_shopping' | t }}</a>
     </div>
   </form>
 {%- endif -%}

@@ -261,6 +261,12 @@
     const fresh = doc.querySelector('[data-cart-drawer-content]');
     const current = drawer.querySelector('[data-cart-drawer-content]');
     if (fresh && current) current.innerHTML = fresh.innerHTML;
+    const freshUpsells = doc.querySelector('[data-cart-drawer-upsells]');
+    const currentUpsells = drawer.querySelector('[data-cart-drawer-upsells]');
+    if (freshUpsells && currentUpsells) {
+      currentUpsells.className = freshUpsells.className;
+      currentUpsells.innerHTML = freshUpsells.innerHTML;
+    }
     const countResponse = await fetch(window.WBTheme.routes.cartUrl + '.js');
     const cart = await countResponse.json();
     document.querySelectorAll('.cart-badge').forEach((badge) => { badge.textContent = cart.item_count; });
@@ -406,6 +412,11 @@
     const priceEl = form.closest('[data-product-section]').querySelector('[data-product-price]');
     const addButton = container.querySelector('[data-add-to-cart]');
     const optionInputs = container.querySelectorAll('[data-option-input]');
+    const selectedSummary = container.querySelector('[data-selected-summary-text]');
+    const roomSizeOptions = document.querySelector('[data-room-size-options]');
+    const roomArt = document.querySelector('[data-room-scale-art]');
+    const inventoryScarcity = form.closest('[data-product-section]').querySelector('[data-inventory-scarcity]');
+    const scarcityWrap = form.closest('[data-product-section]').querySelector('[data-product-scarcity]');
 
     function selectedOptions() {
       const selected = [];
@@ -414,6 +425,46 @@
         selected[Number(group.dataset.optionPosition) - 1] = checked ? checked.value : '';
       });
       return selected;
+    }
+
+    function parseSize(value) {
+      const match = String(value || '').match(/(\d+(?:\.\d+)?)\s*(?:x|\u00d7|by)\s*(\d+(?:\.\d+)?)/i);
+      if (!match) return null;
+      return { width: Number(match[1]), height: Number(match[2]), label: value };
+    }
+
+    function setRoomScale(label) {
+      if (!roomArt) return;
+      const size = parseSize(label);
+      if (!size) return;
+      const widthScale = Math.min(Math.max(size.width / 48, 0.34), 1.05);
+      const ratio = Math.min(Math.max(size.height / size.width, 0.62), 1.55);
+      roomArt.style.setProperty('--room-art-width', `${Math.round(widthScale * 100)}%`);
+      roomArt.style.setProperty('--room-art-ratio', String(ratio));
+      roomArt.setAttribute('data-size-label', size.label);
+      roomSizeOptions?.querySelectorAll('[data-room-size]').forEach((button) => {
+        button.classList.toggle('is-active', button.dataset.roomSize === label);
+      });
+    }
+
+    function initRoomSizes() {
+      if (!roomSizeOptions || roomSizeOptions.dataset.initialized === 'true') return;
+      const sizeGroup = Array.from(container.querySelectorAll('[data-option-position]')).find((group) => (
+        String(group.dataset.optionName || '').toLowerCase().includes('size')
+      ));
+      if (!sizeGroup) return;
+      const sizes = Array.from(sizeGroup.querySelectorAll('[data-option-input]')).map((input) => input.value);
+      roomSizeOptions.innerHTML = '';
+      sizes.forEach((size) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.dataset.roomSize = size;
+        button.textContent = size;
+        roomSizeOptions.appendChild(button);
+      });
+      roomSizeOptions.dataset.initialized = 'true';
+      const checked = sizeGroup.querySelector('[data-option-input]:checked');
+      setRoomScale(checked?.value || sizes[0]);
     }
 
     function updateVariant() {
@@ -429,6 +480,10 @@
       const suffix = priceEl?.dataset.priceSuffix || '';
       const formattedPrice = `${prefix}${money(variant.price)}${suffix}`;
       if (priceEl) priceEl.textContent = formattedPrice;
+      if (selectedSummary) {
+        const selectionText = options.filter(Boolean).join(' / ');
+        selectedSummary.textContent = selectionText ? `${selectionText} / ${formattedPrice}` : formattedPrice;
+      }
       const stickyPrice = document.querySelector('[data-sticky-price]');
       if (stickyPrice) stickyPrice.textContent = formattedPrice;
       if (window.history && variant.id) {
@@ -438,8 +493,20 @@
       }
       addButton.disabled = !variant.available;
       addButton.textContent = variant.available ? addButton.dataset.addText : addButton.dataset.soldOutText;
+      const threshold = Number(scarcityWrap?.dataset.lowStockThreshold || 0);
+      if (inventoryScarcity && threshold > 0) {
+        const quantity = Number(variant.inventory_quantity || 0);
+        inventoryScarcity.hidden = !(quantity > 0 && quantity <= threshold);
+        if (!inventoryScarcity.hidden) inventoryScarcity.textContent = `${quantity} ${scarcityWrap?.dataset.lowStockLabel || 'left in this option'}`;
+      }
+      const sizeGroup = Array.from(container.querySelectorAll('[data-option-position]')).find((group) => (
+        String(group.dataset.optionName || '').toLowerCase().includes('size')
+      ));
+      const selectedSize = sizeGroup?.querySelector('[data-option-input]:checked')?.value;
+      if (selectedSize) setRoomScale(selectedSize);
     }
 
+    initRoomSizes();
     optionInputs.forEach((input) => input.addEventListener('change', updateVariant));
     updateVariant();
 
@@ -462,6 +529,23 @@
       finally {
         updateVariant();
       }
+    });
+  });
+
+  document.addEventListener('click', (event) => {
+    const roomSize = event.target.closest('[data-room-size]');
+    if (!roomSize) return;
+    const art = document.querySelector('[data-room-scale-art]');
+    if (!art) return;
+    const match = String(roomSize.dataset.roomSize || '').match(/(\d+(?:\.\d+)?)\s*(?:x|\u00d7|by)\s*(\d+(?:\.\d+)?)/i);
+    if (!match) return;
+    const width = Number(match[1]);
+    const height = Number(match[2]);
+    art.style.setProperty('--room-art-width', `${Math.round(Math.min(Math.max(width / 48, 0.34), 1.05) * 100)}%`);
+    art.style.setProperty('--room-art-ratio', String(Math.min(Math.max(height / width, 0.62), 1.55)));
+    art.setAttribute('data-size-label', roomSize.dataset.roomSize);
+    roomSize.closest('[data-room-size-options]')?.querySelectorAll('[data-room-size]').forEach((button) => {
+      button.classList.toggle('is-active', button === roomSize);
     });
   });
 
