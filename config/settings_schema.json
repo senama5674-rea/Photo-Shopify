@@ -81,10 +81,10 @@
   {
     "name": "Interactions",
     "settings": [
-      { "type": "checkbox", "id": "enable_button_arrow", "label": "Show custom arrow on buttons", "default": false },
-      { "type": "checkbox", "id": "enable_custom_cursor", "label": "Show custom theme cursor", "default": false },
-      { "type": "checkbox", "id": "enable_hover_sound", "label": "Play hover sound", "default": false },
-      { "type": "checkbox", "id": "enable_click_sound", "label": "Play click sound", "default": false }
+      { "type": "checkbox", "id": "enable_button_arrow", "label": "Show custom arrow on buttons", "default": true },
+      { "type": "checkbox", "id": "enable_custom_cursor", "label": "Show custom theme cursor", "default": true },
+      { "type": "checkbox", "id": "enable_hover_sound", "label": "Play hover sound", "default": true },
+      { "type": "checkbox", "id": "enable_click_sound", "label": "Play click sound", "default": true }
     ]
   },
   {
@@ -109,6 +109,39 @@
       { "type": "checkbox", "id": "show_payment_icons", "label": "Show payment icons", "default": true },
       { "type": "text", "id": "shipping_promise", "label": "Shipping promise", "default": "Secure shipping to the U.S. and Canada" },
       { "type": "text", "id": "returns_promise", "label": "Returns / support promise", "default": "Collector support before and after purchase" }
+    ]
+  },
+  {
+    "name": "Product widgets",
+    "settings": [
+      { "type": "header", "content": "Live watching widget" },
+      { "type": "checkbox", "id": "enable_live_watching_widget", "label": "Show live watching widget", "default": true },
+      { "type": "range", "id": "live_watching_min", "label": "Minimum fake watchers", "min": 1, "max": 50, "step": 1, "default": 6 },
+      { "type": "range", "id": "live_watching_max", "label": "Maximum fake watchers", "min": 2, "max": 100, "step": 1, "default": 24 },
+      { "type": "text", "id": "live_watching_text", "label": "Live watching text", "default": "[count] collectors are staring at this print like it owes them money." },
+
+      { "type": "header", "content": "Recent buyer widget" },
+      { "type": "checkbox", "id": "enable_recent_buyer_widget", "label": "Show random recent buyer widget", "default": true },
+      { "type": "text", "id": "recent_buyer_badge", "label": "Badge", "default": "Freshly framed drama" },
+      { "type": "textarea", "id": "recent_buyer_names", "label": "Buyer names, comma separated", "default": "Maya,Jordan,Chris,Avery,Taylor,Sam,Riley,Casey" },
+      { "type": "textarea", "id": "recent_buyer_locations", "label": "Buyer locations, comma separated", "default": "Austin,Chicago,Seattle,Miami,Denver,Brooklyn,Toronto,San Diego" },
+      { "type": "range", "id": "recent_buyer_min_minutes", "label": "Minimum time ago", "min": 1, "max": 60, "step": 1, "unit": "m", "default": 3 },
+      { "type": "range", "id": "recent_buyer_max_minutes", "label": "Maximum time ago", "min": 5, "max": 240, "step": 5, "unit": "m", "default": 55 },
+      { "type": "text", "id": "recent_buyer_text", "label": "Recent buyer text", "default": "[name] in [location] bought this [time] ago. Excellent taste, suspiciously fast checkout." },
+      { "type": "text", "id": "recent_buyer_fallback", "label": "Fallback text", "default": "Someone with excellent taste just bought one." },
+
+      { "type": "header", "content": "Bundle widget" },
+      { "type": "checkbox", "id": "enable_bundle_widget", "label": "Show bundle widget when available", "default": true },
+      { "type": "text", "id": "bundle_widget_tag", "label": "Product tag that enables bundle", "default": "Bundle" },
+      { "type": "text", "id": "bundle_widget_badge", "label": "Badge", "default": "Bundle mischief" },
+      { "type": "text", "id": "bundle_widget_heading", "label": "Heading", "default": "This print has a bundle option" },
+      { "type": "textarea", "id": "bundle_widget_text", "label": "Bundle text", "default": "Pair it with a companion print and pretend the wall had a plan all along." },
+      { "type": "text", "id": "bundle_widget_button_label", "label": "Button label", "default": "View bundle" },
+      { "type": "url", "id": "bundle_widget_link", "label": "Fallback bundle link" },
+
+      { "type": "header", "content": "Custom Liquid widget" },
+      { "type": "checkbox", "id": "enable_product_custom_liquid_widget", "label": "Show custom Liquid widget", "default": false },
+      { "type": "liquid", "id": "product_custom_liquid_widget", "label": "Custom Liquid" }
     ]
   },
   {

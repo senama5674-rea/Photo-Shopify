@@ -161,6 +161,60 @@
       document.addEventListener('mouseleave', () => cursor.classList.remove('is-visible'));
     }
   };
+  const initProductFunWidgets = () => {
+    const randomInt = (min, max) => {
+      const low = Number.isFinite(min) ? min : 1;
+      const high = Number.isFinite(max) ? max : low;
+      const floor = Math.min(low, high);
+      const ceiling = Math.max(low, high);
+      return Math.floor(Math.random() * (ceiling - floor + 1)) + floor;
+    };
+    const listFromData = (value) => String(value || '')
+      .split(',')
+      .map((item) => item.trim())
+      .filter(Boolean);
+    const replaceToken = (text, token, value) => String(text).split(token).join(value);
+    const formatTime = (minutes) => {
+      if (minutes < 60) return `${minutes} minute${minutes === 1 ? '' : 's'}`;
+      const hours = Math.max(1, Math.round(minutes / 60));
+      return `${hours} hour${hours === 1 ? '' : 's'}`;
+    };
+
+    document.querySelectorAll('[data-live-widget]').forEach((widget) => {
+      const text = widget.querySelector('[data-live-widget-text]');
+      if (!text) return;
+      const min = Number(widget.dataset.min);
+      const max = Number(widget.dataset.max);
+      const template = widget.dataset.template || '[count] people are viewing this.';
+      const update = () => {
+        text.textContent = replaceToken(template, '[count]', String(randomInt(min, max)));
+      };
+      update();
+      window.setInterval(update, randomInt(9000, 16000));
+    });
+
+    document.querySelectorAll('[data-recent-buyer-widget]').forEach((widget) => {
+      const text = widget.querySelector('[data-recent-buyer-text]');
+      if (!text) return;
+      const names = listFromData(widget.dataset.names);
+      const locations = listFromData(widget.dataset.locations);
+      const min = Number(widget.dataset.min);
+      const max = Number(widget.dataset.max);
+      const template = widget.dataset.template || '[name] bought this [time] ago.';
+      const name = names.length ? names[randomInt(0, names.length - 1)] : 'Someone';
+      const location = locations.length ? locations[randomInt(0, locations.length - 1)] : 'nearby';
+      const time = formatTime(randomInt(min, max));
+      text.textContent = replaceToken(
+        replaceToken(
+          replaceToken(template, '[name]', name),
+          '[location]',
+          location
+        ),
+        '[time]',
+        time
+      );
+    });
+  };
   const trapFocus = (container, event) => {
     if (event.key !== 'Tab') return;
     const nodes = Array.from(container.querySelectorAll(focusableSelector)).filter((node) => node.offsetParent !== null);
@@ -179,6 +233,7 @@
   initScrollReveal();
   initReferenceReveal();
   initThemeInteractions();
+  initProductFunWidgets();
   const openCart = () => {
     const drawer = cartDrawer();
     if (!drawer) return;

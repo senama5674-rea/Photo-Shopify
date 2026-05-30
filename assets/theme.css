@@ -91,9 +91,10 @@ button{cursor:pointer}
 .nav-link:hover,.nav-link:focus-visible{color:var(--white)}
 .nav-link:hover::after,.nav-link:focus-visible::after{width:100%}
 .nav-shop{position:relative}
+.nav-shop::after{content:"";position:absolute;left:-16px;right:-16px;top:100%;height:32px}
 .nav-link--shop{display:inline-flex;align-items:center;gap:9px}
 .nav-caret{width:0;height:0;border-left:3.5px solid transparent;border-right:3.5px solid transparent;border-top:5px solid currentColor;transform:translateY(1px)}
-.nav-dropdown{position:absolute;top:100%;left:50%;transform:translateX(-50%) translateY(-6px);background:var(--ink2);border:1px solid #343230;min-width:210px;padding:8px 0;opacity:0;pointer-events:none;transition:.2s}
+.nav-dropdown{position:absolute;z-index:1;top:100%;left:50%;transform:translateX(-50%) translateY(-6px);background:var(--ink2);border:1px solid #343230;min-width:210px;padding:8px 0;opacity:0;pointer-events:none;transition:.2s}
 .nav-shop:hover .nav-dropdown,.nav-shop:focus-within .nav-dropdown{opacity:1;pointer-events:auto;transform:translateX(-50%)}
 .nav-dropdown a{display:block;padding:9px 20px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--cream2)}
 .nav-dropdown a:hover,.nav-dropdown a:focus-visible{color:var(--gold);background:rgba(201,168,76,.06)}
@@ -655,8 +656,17 @@ button,input,select,textarea{font-family:"Jost",sans-serif}
 .nav-link:hover::after,.nav-link:focus-visible::after{width:100%}
 .nav-link--shop{display:inline-flex;align-items:center;gap:8px}
 .nav-caret{border-left:3px solid transparent;border-right:3px solid transparent;border-top:4px solid currentColor}
+.nav-shop::after{
+  content:"";
+  position:absolute;
+  left:-16px;
+  right:-16px;
+  top:100%;
+  height:32px;
+}
 .nav-dropdown{
   position:absolute;
+  z-index:1;
   top:calc(100% + 28px);
   left:50%;
   transform:translateX(-50%) translateY(-6px);
@@ -1564,6 +1574,66 @@ button,input,select,textarea{font-family:"Jost",sans-serif}
   letter-spacing:.03em;
 }
 .template-product .trust-bullet svg{width:13px;height:13px;color:var(--product-accent-color,var(--gold));flex-shrink:0}
+.template-product .product-fun-widgets{
+  display:grid;
+  gap:10px;
+  margin:0 0 28px;
+}
+.template-product .product-fun-widget{
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  padding:14px 16px;
+  background:linear-gradient(135deg,var(--product-surface-bg,var(--ink2)),rgba(201,168,76,.05));
+  border:1px solid var(--product-border-color,var(--border));
+  color:var(--cream2);
+  font-size:12px;
+  line-height:1.55;
+}
+.template-product .product-fun-widget p{margin:0}
+.template-product .product-fun-widget strong{
+  display:block;
+  color:var(--cream);
+  font-size:13px;
+  font-weight:500;
+  margin-bottom:3px;
+}
+.template-product .product-fun-widget__dot{
+  width:9px;
+  height:9px;
+  margin-top:5px;
+  border-radius:50%;
+  background:#ef3030;
+  box-shadow:0 0 0 0 rgba(239,48,48,.55);
+  flex:0 0 auto;
+  animation:product-live-pulse 1.7s infinite;
+}
+.template-product .product-fun-widget__badge{
+  flex:0 0 auto;
+  max-width:145px;
+  border:1px solid var(--product-accent-color,var(--gold));
+  color:var(--product-accent-color,var(--gold));
+  padding:4px 8px;
+  font-size:9px;
+  line-height:1.35;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+.template-product .product-fun-widget__link{
+  display:inline-flex;
+  margin-top:9px;
+  color:var(--product-accent-color,var(--gold));
+  font-size:10px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  text-decoration:underline;
+  text-underline-offset:4px;
+}
+@keyframes product-live-pulse{
+  0%{box-shadow:0 0 0 0 rgba(239,48,48,.48)}
+  70%{box-shadow:0 0 0 9px rgba(239,48,48,0)}
+  100%{box-shadow:0 0 0 0 rgba(239,48,48,0)}
+}
 .template-product .variant-fieldset{border:0;margin:0 0 24px;padding:0}
 .template-product .variant-fieldset legend{
   font-size:11px;
@@ -1968,6 +2038,8 @@ button,input,select,textarea{font-family:"Jost",sans-serif}
 @media (max-width:640px){
   .template-product .product-title{font-size:34px}
   .template-product .option-values--size{grid-template-columns:repeat(2,1fr)}
+  .template-product .product-fun-widget{display:grid;gap:9px}
+  .template-product .product-fun-widget__badge{max-width:none;width:max-content}
   .template-product .related-header{display:block}
   .template-product .related-header .view-all-link{display:inline-block;margin-top:16px}
   .template-product .room-preview-button{position:static;transform:none;width:calc(100% - 36px);margin:14px 18px;justify-content:center}

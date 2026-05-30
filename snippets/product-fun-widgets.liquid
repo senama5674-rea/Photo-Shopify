@@ -1,0 +1,79 @@
+{%- liquid
+  assign show_widgets = false
+  if settings.enable_live_watching_widget or settings.enable_recent_buyer_widget or settings.enable_bundle_widget or settings.enable_product_custom_liquid_widget
+    assign show_widgets = true
+  endif
+
+  assign bundle_available = false
+  assign bundle_tag = settings.bundle_widget_tag | default: 'Bundle'
+  assign bundle_tag_handle = bundle_tag | handle
+  assign bundle_flag = product.metafields.custom.bundle_available.value | default: product.metafields.custom.bundle_available
+  if settings.enable_bundle_widget
+    for tag in product.tags
+      assign tag_handle = tag | handle
+      if tag_handle == bundle_tag_handle
+        assign bundle_available = true
+      endif
+    endfor
+    if bundle_flag == true or bundle_flag == 'true'
+      assign bundle_available = true
+    endif
+    if product.metafields.custom.bundle_url != blank or product.metafields.custom.bundle_text != blank
+      assign bundle_available = true
+    endif
+  endif
+
+  assign bundle_text = product.metafields.custom.bundle_text.value | default: product.metafields.custom.bundle_text | default: settings.bundle_widget_text
+  assign bundle_url = product.metafields.custom.bundle_url.value | default: product.metafields.custom.bundle_url | default: settings.bundle_widget_link
+-%}
+
+{%- if show_widgets -%}
+  <div class="product-fun-widgets" data-product-fun-widgets>
+    {%- if settings.enable_live_watching_widget -%}
+      <div
+        class="product-fun-widget product-fun-widget--live"
+        data-live-widget
+        data-min="{{ settings.live_watching_min }}"
+        data-max="{{ settings.live_watching_max }}"
+        data-template="{{ settings.live_watching_text | escape }}"
+      >
+        <span class="product-fun-widget__dot" aria-hidden="true"></span>
+        <p data-live-widget-text>{{ settings.live_watching_text | replace: '[count]', settings.live_watching_min }}</p>
+      </div>
+    {%- endif -%}
+
+    {%- if settings.enable_recent_buyer_widget -%}
+      <div
+        class="product-fun-widget product-fun-widget--buyer"
+        data-recent-buyer-widget
+        data-names="{{ settings.recent_buyer_names | strip_newlines | escape }}"
+        data-locations="{{ settings.recent_buyer_locations | strip_newlines | escape }}"
+        data-min="{{ settings.recent_buyer_min_minutes }}"
+        data-max="{{ settings.recent_buyer_max_minutes }}"
+        data-template="{{ settings.recent_buyer_text | escape }}"
+      >
+        <span class="product-fun-widget__badge">{{ settings.recent_buyer_badge }}</span>
+        <p data-recent-buyer-text>{{ settings.recent_buyer_fallback }}</p>
+      </div>
+    {%- endif -%}
+
+    {%- if settings.enable_bundle_widget and bundle_available -%}
+      <div class="product-fun-widget product-fun-widget--bundle">
+        <span class="product-fun-widget__badge">{{ settings.bundle_widget_badge }}</span>
+        <div>
+          {%- if settings.bundle_widget_heading != blank -%}<strong>{{ settings.bundle_widget_heading }}</strong>{%- endif -%}
+          {%- if bundle_text != blank -%}<p>{{ bundle_text }}</p>{%- endif -%}
+          {%- if bundle_url != blank and settings.bundle_widget_button_label != blank -%}
+            <a class="product-fun-widget__link" href="{{ bundle_url }}">{{ settings.bundle_widget_button_label }}</a>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endif -%}
+
+    {%- if settings.enable_product_custom_liquid_widget and settings.product_custom_liquid_widget != blank -%}
+      <div class="product-fun-widget product-fun-widget--custom">
+        {{ settings.product_custom_liquid_widget }}
+      </div>
+    {%- endif -%}
+  </div>
+{%- endif -%}
